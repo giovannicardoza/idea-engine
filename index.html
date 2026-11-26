@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-11-19</title>
+<title>Ideas 2026-11-26</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,130 +154,130 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Thursday, November 19, 2026</h1>
-<nav class="nav"><a href="./2026-11-18.html">&larr; Wed, Nov 18</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Thursday, November 26, 2026</h1>
+<nav class="nav"><a href="./2026-11-19.html">&larr; Thu, Nov 19</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>Nginx HTTP/2 RCE Rush Patch Audit</h2>
-<p>A critical pre-authentication remote code execution vulnerability in Nginx's HTTP/2 handling dropped today and became the single highest-engagement story on Hacker News, with over 1,400 points, hitting a huge share of the web's server install base. It fits the exact pattern that's made past vulnerability-sprint top picks work: a scary, dated CVE turns into a same-day billable fix before a client reads about it elsewhere, this time on a bigger base than any prior pick.</p>
+<h2>1Password Incident Credential Rotation Audit Sprint</h2>
+<p>1Password disclosed a security incident this week, and the install base runs through nearly every SMB client Gio touches, since a password manager breach means every linked credential is now suspect regardless of the incident's actual blast radius. It fits the exact pattern that's made past vuln-sprint top picks work: a scary, dated disclosure turns into a same-day billable audit before a client reads about it elsewhere.</p>
 </div>
-<article id="idea-2026-11-19-1" class="idea">
+<article id="idea-2026-11-26-1" class="idea">
 <div class="idea-head">
 <span class="num">01</span>
 <span class="badge type-business">Business</span>
 
-<h3>Nginx HTTP/2 RCE Rush Patch Audit</h3>
+<h3>1Password Incident Credential Rotation Audit Sprint</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A critical pre-authentication RCE in Nginx's HTTP/2 handling, disclosed today, affects millions of web servers worldwide and topped Hacker News with over 1,400 points. Source: <a href="https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities" rel="noopener">Wiz</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking whether a client's Nginx version and config expose the vulnerable HTTP/2 code path, patching it, and handing back a one-page proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact urgent-vuln sprint pattern that's worked for WordPress, DMARC, Google Play, and yesterday's Java4Shell: find a scary, dated CVE and turn it into a billable same-day fix.</p><p class="field"><strong>First step</strong>Check your own and one client's Nginx version today against the disclosed vulnerable configuration.</p>
+<p class="field"><strong>Trigger</strong>1Password published an incident update this week disclosing a security event affecting its service. Source: <a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener">1Password</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking which of a client's shared vaults and integrations touch the affected scope, forcing a rotation on anything exposed, and handing back a one-page proof-of-rotation memo.</p><p class="field"><strong>Why you</strong>Matches the exact urgent-disclosure sprint pattern that's worked for Nginx, Java4Shell, and Ruby2Shell: find a scary, dated vendor incident and turn it into a billable same-day fix.</p><p class="field"><strong>First step</strong>Check your own and one client's 1Password vault activity log today against the incident's disclosed timeline.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-2" class="idea">
+</article><article id="idea-2026-11-26-2" class="idea">
 <div class="idea-head">
 <span class="num">02</span>
 <span class="badge type-skill">Skill</span>
 
-<h3>Ruby2Shell Rails Pre-Auth RCE Scanner</h3>
+<h3>Moat Model-Router Migration Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A second severe pre-authentication RCE, dubbed Ruby2Shell, was disclosed today in stock Ruby on Rails installations, landing the same week as the Nginx HTTP/2 flaw. Source: <a href="https://verialabs.com/ruby2shell/" rel="noopener">Veria Labs</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's Rails app for the exact vulnerable code path behind Ruby2Shell, flags it, and drafts the patch, reusable on every Rails client as the disclosure spreads instead of a one-off check.</p><p class="field"><strong>Why you</strong>Same vuln-sprint instinct as today's top pick, packaged as a reusable skill since Rails shops will keep needing this check.</p><p class="field"><strong>First step</strong>Run the published Ruby2Shell proof-of-concept against one Rails app you have access to today.</p>
+<p class="field"><strong>Trigger</strong>Moat launched this week as an open OpenRouter replacement, letting teams run independent LLM orchestration without a single vendor's routing layer in the middle. Source: <a href="https://commandcode.ai/moat" rel="noopener">commandcode.ai</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a client's current model-routing setup, then migrates the eligible calls onto a self-hosted Moat instance, extending your own model-router thesis onto the infrastructure layer underneath it.</p><p class="field"><strong>Why you</strong>Direct extension of your daily model-routing discipline and the Claude Cost Router business already on the ledger, aimed at the exact infra layer those products route through.</p><p class="field"><strong>First step</strong>Stand up Moat today in front of one of your own recurring API calls and confirm routing holds at parity with your current setup.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-3" class="idea">
+</article><article id="idea-2026-11-26-3" class="idea">
 <div class="idea-head">
 <span class="num">03</span>
-<span class="badge type-business">Business</span>
-
-<h3>OpenAI Agent Builder Sunset Migration Sprint</h3>
-</div>
-<p class="field"><strong>Trigger</strong>OpenAI is discontinuing its Agent Builder and Evals API on November 30, leaving every team that built on them 11 days to migrate orchestration elsewhere. Source: <a href="https://nimustech.com/2026/10/21/power-platform-changes-november-2026/" rel="noopener">nimustech</a></p><p class="field"><strong>The idea</strong>Fixed-price sprint rebuilding a client's Agent Builder-based workflow as a plain Claude Code agent before the Nov 30 shutoff, so nothing silently stops running.</p><p class="field"><strong>Why you</strong>Direct platform-migration sprint shape you've run before (EWS retirement, Shopify Admin API), and it's a clean pitch to replace a sunsetting vendor tool with something you own and maintain.</p><p class="field"><strong>First step</strong>List which of your own or a client's workflows still depend on Agent Builder today and sketch the Claude Code equivalent.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-11-19-4" class="idea">
-<div class="idea-head">
-<span class="num">04</span>
-<span class="badge type-agent">Agent</span>
-
-<h3>Migration-Vendor Exposure Auditor</h3>
-</div>
-<p class="field"><strong>Trigger</strong>Infoblox confirmed on Nov 16 that a third-party SharePoint migration vendor it used was breached, exposing employee SSNs and customer network configs, proof that the contractor hired to move your data can become the leak. Source: <a href="https://techcrunch.com/2026/11/16/cyber-giant-infoblox-confirms-security-incident-after-hackers-access-company-information/" rel="noopener">TechCrunch</a></p><p class="field"><strong>The idea</strong>An agent that reviews a client's current or recent migration/SaaS-transition vendor contracts for data-access scope and retention terms, flagging which vendors still hold data they no longer need.</p><p class="field"><strong>Why you</strong>Extends your vendor-risk auditing muscle onto the exact failure mode this breach proved real: not the platform itself, but the contractor hired to move data between platforms.</p><p class="field"><strong>First step</strong>Pull one client's list of any migration or data-transfer vendors used in the past year today and check what access each one still has.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-11-19-5" class="idea">
-<div class="idea-head">
-<span class="num">05</span>
-<span class="badge type-skill">Skill</span>
-
-<h3>MAI Realtime Voice Bill-Cutter Retrofit</h3>
-</div>
-<p class="field"><strong>Trigger</strong>Microsoft shipped MAI Realtime Voice this week at $0.01 per minute, undercutting most metered IVR and voice-AI vendors SMBs currently pay for phone automation. Source: <a href="https://www.planadviser.com/ai-product-service-launches-11-16-2026/" rel="noopener">PlanAdviser</a></p><p class="field"><strong>The idea</strong>A Claude Code skill auditing a client's current phone-automation or voice-AI spend, then migrating the eligible call flows onto MAI Realtime Voice to cut the recurring bill.</p><p class="field"><strong>Why you</strong>Same bill-cutter migration shape you've run against DeepSeek, Whistle, and ngrok, aimed at a cost line most local-service clients never shop around on.</p><p class="field"><strong>First step</strong>Stand up one MAI Realtime Voice call flow today and compare the real cost against a client's current vendor.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-11-19-6" class="idea">
-<div class="idea-head">
-<span class="num">06</span>
 <span class="badge type-app">App</span>
 
-<h3>SaaS Lock-In Exit Readiness Kit</h3>
+<h3>Etsy Seller Exodus Capture Kit</h3>
 </div>
-<p class="field"><strong>Trigger</strong>ExitPath, an open-source tool for migrating data out of Slack, Notion, and Microsoft 365, launched today on Hacker News with over 200 points, proving real demand for escaping mega-platform lock-in. Source: <a href="https://exitpath-ruddy.vercel.app/" rel="noopener">Hacker News / ExitPath</a></p><p class="field"><strong>The idea</strong>A small app that scans a client's Slack/Notion/M365 data today and generates an ExitPath-ready export plan plus a dollar estimate of what staying locked in actually costs versus leaving.</p><p class="field"><strong>Why you</strong>A narrow, numbers-driven app in the same bill-cutter calculator shape you've shipped before, aimed squarely at the SaaS-fatigue moment this launch is riding.</p><p class="field"><strong>First step</strong>Run ExitPath against one of your own Notion or Slack workspaces today to time the real export effort.</p>
+<p class="field"><strong>Trigger</strong>Creators are leaving Etsy in droves this month over its new AI-training policy on creator content, a mass-departure signal from a platform most of Gio's craft and boutique clients still depend on. Source: <a href="https://www.creativebloq.com/news/artists-and-creators-are-leaving-etsy-in-droves-over-its-new-ai-policy" rel="noopener">Creative Bloq</a></p><p class="field"><strong>The idea</strong>A small app that pulls a seller's existing Etsy shop data (listings, photos, reviews) and generates a ready-to-launch replacement storefront on Shopify or a standalone site, plus a side-by-side cost comparison.</p><p class="field"><strong>Why you</strong>Narrow, numbers-driven migration app in the shape you've shipped before, aimed at a concrete exodus happening right now rather than a hypothetical one.</p><p class="field"><strong>First step</strong>Export one seller contact's Etsy shop data today and time how long a basic replacement storefront takes to stand up.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Managed-Postgres Bill-Cutter Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Minipg shipped on Hacker News today, packaging a full PostgreSQL instance as a single portable executable, undercutting what most SMB clients pay for a managed Postgres tier on RDS or Supabase. Source: <a href="https://progrium.github.io/minipg/" rel="noopener">progrium.github.io</a></p><p class="field"><strong>The idea</strong>A Claude Code skill auditing a client's managed-Postgres spend, then migrating the low-stakes workloads (staging, internal tools, low-traffic client apps) onto a self-hosted Minipg instance to cut the recurring bill.</p><p class="field"><strong>Why you</strong>Same bill-cutter migration shape you've run against ngrok, map tiles, and transcription APIs, aimed at a database line most local-service clients never shop around on.</p><p class="field"><strong>First step</strong>Stand up Minipg locally today and point one of your own staging apps at it to confirm the quality holds.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-7" class="idea">
+</article><article id="idea-2026-11-26-5" class="idea">
 <div class="idea-head">
-<span class="num">07</span>
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Post-Quantum TLS Retrofit Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>PQCrypta Proxy shipped today as a Rust-based post-quantum TLS proxy, a drop-in way to harden a web endpoint against the eventual quantum-computing break of today's encryption. Source: <a href="https://github.com/PQCrypta/pqcrypta-proxy/" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint wiring a client's single most sensitive endpoint (payment, login, client-portal) through PQCrypta Proxy, so they can tell a security-conscious customer or insurer the migration has already started.</p><p class="field"><strong>Why you</strong>A narrower, sellable slice of the post-quantum migration thesis you've flagged before, scoped to one endpoint instead of a whole codebase sweep.</p><p class="field"><strong>First step</strong>Wire PQCrypta Proxy in front of one of your own test endpoints today and confirm the handshake overhead stays acceptable.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
 <span class="badge type-agent">Agent</span>
 
-<h3>ChatGPT for Sales Plugin Sprawl Auditor</h3>
+<h3>Roblox Compliance Liability Agent</h3>
 </div>
-<p class="field"><strong>Trigger</strong>OpenAI launched ChatGPT for Sales this week with over 30 partner plugin integrations, letting any sales team wire a dozen tools into one AI workflow with little review of what data each plugin can see. Source: <a href="https://www.planadviser.com/ai-product-service-launches-11-16-2026/" rel="noopener">PlanAdviser</a></p><p class="field"><strong>The idea</strong>An agent that audits which plugins a client has enabled inside ChatGPT for Sales, what CRM/contact data each one can read or write, and flags the ones worth disabling before a data-sharing surprise.</p><p class="field"><strong>Why you</strong>Narrow, sellable agent build extending your AI-vendor consent and compliance-audit lane onto a brand-new plugin surface before any client gets burned by it.</p><p class="field"><strong>First step</strong>Enable ChatGPT for Sales in a sandbox today and map exactly what each of its top five plugins can access.</p>
+<p class="field"><strong>Trigger</strong>Roblox restructured its Terms of Use on November 1, repositioning itself as a content provider and shifting liability for in-game content onto developers directly. Source: <a href="https://devforum.roblox.com/t/updates-to-the-roblox-terms-of-use-november-2026/4907620" rel="noopener">Roblox DevForum</a></p><p class="field"><strong>The idea</strong>An agent that scans a client's Roblox game configuration and in-experience copy for the specific gaps the new liability shift now exposes, and drafts the disclaimers and age-gating fixes needed to close them.</p><p class="field"><strong>Why you</strong>Narrow, sellable compliance-audit build extending your platform-policy-change pattern onto a creator base (indie Roblox developers) you haven't served yet.</p><p class="field"><strong>First step</strong>Pull one Roblox developer contact's current experience settings today and check them against the new liability-shift clauses.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-8" class="idea swing">
+</article><article id="idea-2026-11-26-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>Qwen4 Max Long-Context Migration Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Qwen4 Max shipped this week with a 1-million-token context window, letting a client's chunked retrieval setup collapse into one direct long-context call. Source: <a href="https://thursdai.news/releases/2026-11" rel="noopener">thursdai.news</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint auditing a client's existing chunked-RAG pipeline and migrating the parts that no longer need chunking onto a direct Qwen4 Max long-context call, cutting both API cost and pipeline complexity.</p><p class="field"><strong>Why you</strong>Same bill-cutter migration shape you've run against DeepSeek and Mistral's open-weight releases, this time collapsing an entire architecture layer instead of just swapping a vendor.</p><p class="field"><strong>First step</strong>Run one of your own chunked-RAG tasks through Qwen4 Max today and compare retrieval quality against the current pipeline.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
-<span class="badge type-business">Business</span>
+<span class="badge type-agent">Agent</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Critical Web-Infrastructure Vulnerability Response Authority</h3>
+<h3>Autonomous Competitive-Programming Research Lab</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Two severe pre-authentication RCE vulnerabilities, Nginx's HTTP/2 flaw and Ruby2Shell in stock Rails, surfaced the same week, showing how much of the internet's infrastructure still runs on software with no standing security response team behind it. Source: <a href="https://www.wiz.io/blog/nginx-http2-rce-vulnerabilities" rel="noopener">Wiz</a>, <a href="https://verialabs.com/ruby2shell/" rel="noopener">Veria Labs</a></p><p class="field"><strong>Scale</strong>Needs a funded, standing security-research team credible enough for major open-source maintainers to trust with early disclosure, a specialist institution's bet, not a solo build.</p>
+<p class="field"><strong>Trigger</strong>GPT-6.2 Astra broke Google's own code-golf leaderboard records today, proof that frontier models can now out-optimize elite human competitive programmers on tightly specified problems. Source: <a href="https://bjin.github.io/go-codegolf-benchmark/#leaderboard" rel="noopener">bjin.github.io</a></p><p class="field"><strong>Scale</strong>Running agent swarms against competitive-programming and algorithm-design problems at a scale that produces genuinely novel, licensable algorithms needs frontier compute and research talent, a lab-scale bet past a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-9" class="idea swing">
+</article><article id="idea-2026-11-26-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
-<span class="badge type-business">Business</span>
+<span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Sovereign Decentralized Communication Infrastructure Company</h3>
+<h3>Universal Personal Data Archaeology Platform</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The European Commission rolled out Matrix, an open decentralized chat protocol, to more than 40,000 staff this week, the largest institutional break yet from closed platforms like Slack and Teams. Source: <a href="https://element.io/blog/how-the-european-commission-rolled-out-matrix-to-more-than-40-000-staff/" rel="noopener">Element</a></p><p class="field"><strong>Scale</strong>Becoming the default vendor for government and enterprise Matrix deployments needs deep public-sector sales relationships and security-certification infrastructure across many countries, a company-scale bet past a solo build.</p>
+<p class="field"><strong>Trigger</strong>Rchive launched today as a searchable archive spanning every personal drive format since the 1990s, proving demand for making a lifetime of scattered personal storage searchable in one place. Source: <a href="https://www.rchive.computer/" rel="noopener">rchive.computer</a></p><p class="field"><strong>The idea</strong>A category-defining consumer platform indexing and making instantly searchable every device, format, and backup a person has ever owned, from floppy disks to cloud drives, as one unified personal archive.</p><p class="field"><strong>Scale</strong>Building format support and trust across decades of consumer hardware and software history needs serious engineering investment and consumer-brand credibility, a platform-scale bet past a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-11-19-10" class="idea swing">
+</article><article id="idea-2026-11-26-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
-<span class="badge type-app">App</span>
+<span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Autonomous Robotic Fine-Art Fabrication Studio</h3>
+<h3>National SMB Distress Early-Warning Network</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Researchers demonstrated robots carving full marble sculptures today, proving fine-art-grade subtractive fabrication can now run autonomously rather than needing a master sculptor's hand. Source: <a href="https://eleanorwiesler.com/blog/robotic-stone-carving/" rel="noopener">Eleanor Wiesler</a></p><p class="field"><strong>Scale</strong>Competing with human sculptors and existing CNC-art shops at a trusted, gallery-grade quality level needs serious capital, legal/IP groundwork, and curatorial credibility, a studio-scale bet, not a solo build.</p>
+<p class="field"><strong>Trigger</strong>Small-business bankruptcies are up 67% year over year and only 16% of owners now report being comfortable with cash flow, the sharpest distress signal in this year's SMB data. Source: <a href="https://www.forbes.com/sites/nataliemadeiracofield/2026/11/10/the-state-of-small-business-growth-uncertainty-and-the-road-to-2027/" rel="noopener">Forbes</a>, <a href="https://www.saltbox.com/blog/6-common-small-business-challenges-you-could-face" rel="noopener">Saltbox</a></p><p class="field"><strong>The idea</strong>A funded, data-sharing network aggregating real-time financial-distress signals across millions of SMBs, giving lenders, insurers, and restructuring advisors an early-warning feed instead of each discovering distress case by case.</p><p class="field"><strong>Scale</strong>Needs standing data-sharing relationships with banks, accounting platforms, and lenders at a national scale, a systemic-infrastructure bet well past a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>

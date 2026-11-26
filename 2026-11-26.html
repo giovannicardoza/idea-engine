@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-11-26</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Thursday, November 26, 2026</h1>
+<nav class="nav"><a href="./2026-11-19.html">&larr; Thu, Nov 19</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>1Password Incident Credential Rotation Audit Sprint</h2>
+<p>1Password disclosed a security incident this week, and the install base runs through nearly every SMB client Gio touches, since a password manager breach means every linked credential is now suspect regardless of the incident's actual blast radius. It fits the exact pattern that's made past vuln-sprint top picks work: a scary, dated disclosure turns into a same-day billable audit before a client reads about it elsewhere.</p>
+</div>
+<article id="idea-2026-11-26-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-business">Business</span>
+
+<h3>1Password Incident Credential Rotation Audit Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>1Password published an incident update this week disclosing a security event affecting its service. Source: <a href="https://1password.com/blog/update-on-nov-2026-security-incident" rel="noopener">1Password</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking which of a client's shared vaults and integrations touch the affected scope, forcing a rotation on anything exposed, and handing back a one-page proof-of-rotation memo.</p><p class="field"><strong>Why you</strong>Matches the exact urgent-disclosure sprint pattern that's worked for Nginx, Java4Shell, and Ruby2Shell: find a scary, dated vendor incident and turn it into a billable same-day fix.</p><p class="field"><strong>First step</strong>Check your own and one client's 1Password vault activity log today against the incident's disclosed timeline.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Moat Model-Router Migration Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Moat launched this week as an open OpenRouter replacement, letting teams run independent LLM orchestration without a single vendor's routing layer in the middle. Source: <a href="https://commandcode.ai/moat" rel="noopener">commandcode.ai</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a client's current model-routing setup, then migrates the eligible calls onto a self-hosted Moat instance, extending your own model-router thesis onto the infrastructure layer underneath it.</p><p class="field"><strong>Why you</strong>Direct extension of your daily model-routing discipline and the Claude Cost Router business already on the ledger, aimed at the exact infra layer those products route through.</p><p class="field"><strong>First step</strong>Stand up Moat today in front of one of your own recurring API calls and confirm routing holds at parity with your current setup.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-app">App</span>
+
+<h3>Etsy Seller Exodus Capture Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Creators are leaving Etsy in droves this month over its new AI-training policy on creator content, a mass-departure signal from a platform most of Gio's craft and boutique clients still depend on. Source: <a href="https://www.creativebloq.com/news/artists-and-creators-are-leaving-etsy-in-droves-over-its-new-ai-policy" rel="noopener">Creative Bloq</a></p><p class="field"><strong>The idea</strong>A small app that pulls a seller's existing Etsy shop data (listings, photos, reviews) and generates a ready-to-launch replacement storefront on Shopify or a standalone site, plus a side-by-side cost comparison.</p><p class="field"><strong>Why you</strong>Narrow, numbers-driven migration app in the shape you've shipped before, aimed at a concrete exodus happening right now rather than a hypothetical one.</p><p class="field"><strong>First step</strong>Export one seller contact's Etsy shop data today and time how long a basic replacement storefront takes to stand up.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Managed-Postgres Bill-Cutter Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Minipg shipped on Hacker News today, packaging a full PostgreSQL instance as a single portable executable, undercutting what most SMB clients pay for a managed Postgres tier on RDS or Supabase. Source: <a href="https://progrium.github.io/minipg/" rel="noopener">progrium.github.io</a></p><p class="field"><strong>The idea</strong>A Claude Code skill auditing a client's managed-Postgres spend, then migrating the low-stakes workloads (staging, internal tools, low-traffic client apps) onto a self-hosted Minipg instance to cut the recurring bill.</p><p class="field"><strong>Why you</strong>Same bill-cutter migration shape you've run against ngrok, map tiles, and transcription APIs, aimed at a database line most local-service clients never shop around on.</p><p class="field"><strong>First step</strong>Stand up Minipg locally today and point one of your own staging apps at it to confirm the quality holds.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Post-Quantum TLS Retrofit Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>PQCrypta Proxy shipped today as a Rust-based post-quantum TLS proxy, a drop-in way to harden a web endpoint against the eventual quantum-computing break of today's encryption. Source: <a href="https://github.com/PQCrypta/pqcrypta-proxy/" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint wiring a client's single most sensitive endpoint (payment, login, client-portal) through PQCrypta Proxy, so they can tell a security-conscious customer or insurer the migration has already started.</p><p class="field"><strong>Why you</strong>A narrower, sellable slice of the post-quantum migration thesis you've flagged before, scoped to one endpoint instead of a whole codebase sweep.</p><p class="field"><strong>First step</strong>Wire PQCrypta Proxy in front of one of your own test endpoints today and confirm the handshake overhead stays acceptable.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Roblox Compliance Liability Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Roblox restructured its Terms of Use on November 1, repositioning itself as a content provider and shifting liability for in-game content onto developers directly. Source: <a href="https://devforum.roblox.com/t/updates-to-the-roblox-terms-of-use-november-2026/4907620" rel="noopener">Roblox DevForum</a></p><p class="field"><strong>The idea</strong>An agent that scans a client's Roblox game configuration and in-experience copy for the specific gaps the new liability shift now exposes, and drafts the disclaimers and age-gating fixes needed to close them.</p><p class="field"><strong>Why you</strong>Narrow, sellable compliance-audit build extending your platform-policy-change pattern onto a creator base (indie Roblox developers) you haven't served yet.</p><p class="field"><strong>First step</strong>Pull one Roblox developer contact's current experience settings today and check them against the new liability-shift clauses.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>Qwen4 Max Long-Context Migration Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Qwen4 Max shipped this week with a 1-million-token context window, letting a client's chunked retrieval setup collapse into one direct long-context call. Source: <a href="https://thursdai.news/releases/2026-11" rel="noopener">thursdai.news</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint auditing a client's existing chunked-RAG pipeline and migrating the parts that no longer need chunking onto a direct Qwen4 Max long-context call, cutting both API cost and pipeline complexity.</p><p class="field"><strong>Why you</strong>Same bill-cutter migration shape you've run against DeepSeek and Mistral's open-weight releases, this time collapsing an entire architecture layer instead of just swapping a vendor.</p><p class="field"><strong>First step</strong>Run one of your own chunked-RAG tasks through Qwen4 Max today and compare retrieval quality against the current pipeline.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Autonomous Competitive-Programming Research Lab</h3>
+</div>
+<p class="field"><strong>Trigger</strong>GPT-6.2 Astra broke Google's own code-golf leaderboard records today, proof that frontier models can now out-optimize elite human competitive programmers on tightly specified problems. Source: <a href="https://bjin.github.io/go-codegolf-benchmark/#leaderboard" rel="noopener">bjin.github.io</a></p><p class="field"><strong>Scale</strong>Running agent swarms against competitive-programming and algorithm-design problems at a scale that produces genuinely novel, licensable algorithms needs frontier compute and research talent, a lab-scale bet past a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal Personal Data Archaeology Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Rchive launched today as a searchable archive spanning every personal drive format since the 1990s, proving demand for making a lifetime of scattered personal storage searchable in one place. Source: <a href="https://www.rchive.computer/" rel="noopener">rchive.computer</a></p><p class="field"><strong>The idea</strong>A category-defining consumer platform indexing and making instantly searchable every device, format, and backup a person has ever owned, from floppy disks to cloud drives, as one unified personal archive.</p><p class="field"><strong>Scale</strong>Building format support and trust across decades of consumer hardware and software history needs serious engineering investment and consumer-brand credibility, a platform-scale bet past a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-11-26-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>National SMB Distress Early-Warning Network</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Small-business bankruptcies are up 67% year over year and only 16% of owners now report being comfortable with cash flow, the sharpest distress signal in this year's SMB data. Source: <a href="https://www.forbes.com/sites/nataliemadeiracofield/2026/11/10/the-state-of-small-business-growth-uncertainty-and-the-road-to-2027/" rel="noopener">Forbes</a>, <a href="https://www.saltbox.com/blog/6-common-small-business-challenges-you-could-face" rel="noopener">Saltbox</a></p><p class="field"><strong>The idea</strong>A funded, data-sharing network aggregating real-time financial-distress signals across millions of SMBs, giving lenders, insurers, and restructuring advisors an early-warning feed instead of each discovering distress case by case.</p><p class="field"><strong>Scale</strong>Needs standing data-sharing relationships with banks, accounting platforms, and lenders at a national scale, a systemic-infrastructure bet well past a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
