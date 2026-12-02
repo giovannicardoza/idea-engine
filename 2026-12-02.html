@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-02</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Wednesday, December 2, 2026</h1>
+<nav class="nav"><a href="./2026-11-30.html">&larr; Mon, Nov 30</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>WP Rocket Zero-Day Exposure Scanner</h2>
+<p>A critical WP Rocket vulnerability is being actively exploited in the wild, just days after the vendor shipped a patch. Most small WordPress shops have no idea they're exposed right now, which makes this a same-day, high-urgency service you can package and sell before the exploit window closes.</p>
+</div>
+<article id="idea-2026-12-02-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>WP Rocket Zero-Day Exposure Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A critical WP Rocket plugin vulnerability (CVE-2026-125812) is being actively exploited just seven days after the patch shipped. Source: <a href="https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/" rel="noopener">SecurityWeek</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that checks a client's WordPress site for the vulnerable WP Rocket version and plugin signature, then drafts the patch/rollback plan in one pass.</p><p class="field"><strong>Why you</strong>Same shape as the rush-patch audits already in your lane: a narrow, urgent, well-defined fix a solo operator can price and deliver same day.</p><p class="field"><strong>First step</strong>Pull the CVE advisory and write the version-check logic as a Claude Code skill today, before the exploit window closes.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-business">Business</span>
+
+<h3>Dec 9 EU Software Liability Deadline Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The EU's revised Product Liability Directive puts software under strict liability for defects starting Dec 9, a brand-new exposure for SaaS/AI vendors. Source: <a href="https://www.technology.org/2026/10/13/eu-ai-act-deadlines-after-the-digital-omnibus-what-applies-from-december-2026-to-august-2028/" rel="noopener">Technology.org</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint auditing a client's terms of service and vendor liability clauses, then drafting updated disclaimers before the deadline hits.</p><p class="field"><strong>Why you</strong>A deadline-driven compliance sprint with a hard date and clear deliverable fits your $8K-$50K SMB lane well.</p><p class="field"><strong>First step</strong>List which current or past clients ship software/SaaS into the EU, and email them the Dec 9 deadline today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-app">App</span>
+
+<h3>LinkedIn Connection Data Rescue Exporter</h3>
+</div>
+<p class="field"><strong>Trigger</strong>LinkedIn is stripping email, company name, and job title from downloadable connection data starting Dec 20. Source: <a href="https://www.uniladtech.com/news/linkedin-users-urged-download-data-before-major-change-removes-details-474241-20261127" rel="noopener">UniladTech</a></p><p class="field"><strong>The idea</strong>A small app that exports and enriches a user's LinkedIn connections now, before that field-level data disappears, and feeds it into a lightweight personal CRM. Sell it to agencies and freelancers whose lead-gen pipeline depends on LinkedIn exports.</p><p class="field"><strong>Why you</strong>A shippable-in-days app with a hard deadline, and it overlaps your copywriting/marketing client base who do outbound.</p><p class="field"><strong>First step</strong>Build the export-and-enrich script today; the Dec 20 cutoff is the whole sales pitch.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>SBA 7(a) SBSS Score &amp; Citizenship Pre-Check Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The SBA's 2026 regulatory tightening raises the minimum SBSS credit score from 155 to 165 and bars green-card holders from certain 7(a) loans. Source: <a href="https://www.bigtalkaboutsmallbusiness.com/mastering-the-2026-small-business-regulatory-landscape-from-deregulation-to-strict-loan-eligibility/" rel="noopener">Big Talk About Small Business</a></p><p class="field"><strong>The idea</strong>A standing agent that scores a client's SBSS credit profile and ownership-citizenship status against the new rules before they waste weeks on a loan application that was never going to clear.</p><p class="field"><strong>Why you</strong>A narrow, well-scoped agent for SMB clients, no team required, fits your existing SBA-adjacent work.</p><p class="field"><strong>First step</strong>Draft the scoring checklist from the article's rule changes and wire it into an agent prompt today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>NY Training-Repayment Clause Auditor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>New York's "Trapped at Work" law, effective Dec 19, bars employers from requiring repayment of training costs if employment ends early. Source: <a href="https://www.newsweek.com/us-laws-taking-effect-december-2026-12769956" rel="noopener">Newsweek</a></p><p class="field"><strong>The idea</strong>A Claude Code skill scanning a client's employee agreements for now-unenforceable repayment clauses and rewriting them compliant.</p><p class="field"><strong>Why you</strong>A narrow, mechanical compliance skill you can ship in hours and resell to any NY-based client with onboarding contracts.</p><p class="field"><strong>First step</strong>Pull a sample employment agreement and test the clause-detection logic today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>SMB Lead-Gen Data Broker Wrapper</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Landbase (800M+ people, 40M+ companies) and Orthogonal (100+ API data providers) both launched today as structured business-data marketplaces built for AI agents. Source: <a href="https://www.producthunt.com/products/landbase" rel="noopener">Product Hunt - Landbase</a></p><p class="field"><strong>The idea</strong>A thin wrapper agent giving a solo SMB client pay-per-query access to one of these marketplaces for outbound prospecting, instead of a $500+/month enterprise data subscription.</p><p class="field"><strong>Why you</strong>Exactly the kind of leverage play Claude Code is built for: a few days of work turns an enterprise-priced data feed into an affordable client tool.</p><p class="field"><strong>First step</strong>Sign up for Landbase or Orthogonal's API today and test a sample query against a client's target customer profile.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-app">App</span>
+
+<h3>Beauty-Trend Landing Page Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>PDRN toner and Celimax are spiking 6,400% and 9,100% on Google Trends this week as K-beauty ingredients break out in US search. Source: <a href="https://trends.google.com/trending?geo=US" rel="noopener">Google Trends</a></p><p class="field"><strong>The idea</strong>A Gumroad template that generates a ready-to-ship landing page plus ad hooks for whatever skincare ingredient is currently spiking, so small ecommerce sellers can ride the 2-3 week trend window before it saturates.</p><p class="field"><strong>Why you</strong>Fits your digital-products-on-Gumroad lane directly, and the copy-generation half plays to your marketing/copywriting skills.</p><p class="field"><strong>First step</strong>Build the template today using PDRN toner as the first example, and list it before the trend cools.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI-Native Cancer Therapy Discovery Studio</h3>
+</div>
+<p class="field"><strong>Trigger</strong>DeepMind launched CellGemma, an AI model purpose-built for cancer therapy discovery. Source: <a href="https://deepmind.google/models/gemma/cellgemma/" rel="noopener">DeepMind</a></p><p class="field"><strong>The idea</strong>A funded lab running continuous AI-generated-and-validated cancer therapy candidate screening on top of CellGemma, replacing years of wet-lab discovery cycles with model-driven screening.</p><p class="field"><strong>Scale</strong>Could compress a single cancer therapy's R&amp;D timeline from years to weeks, reshaping the economics of an entire pharma R&amp;D category.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Structured-Generation Design Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Today's top HN post shows code-driven AI illustrations beating diffusion image models for diagrams, the same day Hexby.ai launched a design workspace wired directly into a codebase and its agents. Source: <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" rel="noopener">Simon Willison</a></p><p class="field"><strong>The idea</strong>A category-defining platform where agents design UI and graphics via code-generated structured output instead of pixel diffusion, built straight into the codebase.</p><p class="field"><strong>Scale</strong>Could replace diffusion-based AI design mockups industry-wide, collapsing the design-to-code handoff for every dev tool.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-02-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI-Augmented Citizen-Science Discovery Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Millions of gamers crowdsourcing a puzzle game just helped identify bacteria linked to inflammatory bowel disease. Source: <a href="https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers" rel="noopener">UC San Diego</a></p><p class="field"><strong>The idea</strong>A funded platform recruiting citizen scientists at scale for structured biomedical pattern-finding tasks, with AI agents triaging crowd findings in real time for research labs.</p><p class="field"><strong>Scale</strong>A new research-infrastructure category pairing millions of casual players with AI triage, usable across medicine, climate, and materials science.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
