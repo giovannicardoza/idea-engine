@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-04</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Friday, December 4, 2026</h1>
+<nav class="nav"><a href="./2026-12-03.html">&larr; Thu, Dec 3</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Remove.bg Shutdown Rescue Sprint</h2>
+<p>Remove.bg's self-serve API went dark on December 1, and anyone still calling it directly has a broken workflow sitting in production right now. It's the cleanest kind of trigger this system can produce: a hard, dated failure with an obvious same-day fix (swap in an open background-removal model) and immediate willingness to pay. Today's top pick because the signal is concrete, the fix is a day of work, and the clock already started three days ago.</p>
+</div>
+<article id="idea-2026-12-04-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-business">Business</span>
+
+<h3>Gemini Cost-Shock Migration Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Google deprecated Gemini 2.5 Pro/Flash on Dec 1 (silently auto-routing old calls to pricier Gemini 3.8-Flash) and raised Gemini 4 Argon pricing to $4/M input and $20/M output tokens, effective the same day. Source: <a href="https://theoptimist.news/google-gemini-account-bans-gemini-cli-api-key-update/" rel="noopener">theoptimist.news</a></p><p class="field"><strong>The idea</strong>Fixed-price sprint auditing a client's Gemini-pinned app for both the silent model-swap behavior change and the new pricing, then migrating the cheap-task calls onto Claude Haiku or an open-weight model where quality holds.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router pattern Gio already runs for his own stack, just pointed at someone else's unpinned Gemini calls.</p><p class="field"><strong>First step</strong>Search a target client's codebase for hardcoded "gemini-2.5" or unpinned "latest" model strings and estimate their new monthly bill under Argon pricing.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>SOV-Omni Voice Agent Retrofit Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Salesforce open-sourced SOV-Omni-1-Mini, a Whisper-plus-Gemma-4-31B voice model small teams can self-host instead of paying a proprietary voice API. Source: <a href="https://aienews.org/digest/2026-12-04/" rel="noopener">aienews.org</a></p><p class="field"><strong>The idea</strong>Claude Code skill that wires SOV-Omni-1-Mini into a client's existing phone-automation flow in place of a metered voice API, cutting the recurring per-minute bill close to zero.</p><p class="field"><strong>Why you</strong>Same bill-cutter retrofit pattern Gio has shipped repeatedly (ngrok, map tiles, Postgres), just applied to voice this time.</p><p class="field"><strong>First step</strong>Pull SOV-Omni-1-Mini's repo today, run one test call against a sample recording, and compare latency and quality to whatever voice API a target client currently pays for.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Atlassian Trailing-Slash Breakage Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Starting Dec 8, Atlassian's Automation REST API will return 403 Forbidden on any request with a trailing slash, breaking existing integrations with no warning beyond the changelog post. Source: <a href="https://developer.atlassian.com/changelog/" rel="noopener">developer.atlassian.com</a></p><p class="field"><strong>The idea</strong>Claude Code skill scanning a client's Jira/Confluence automation scripts for trailing-slash REST calls and patching them before the Dec 8 enforcement date silently breaks the integration.</p><p class="field"><strong>Why you</strong>A narrow, dated, mechanical scan-and-patch task, exactly the shape of skill Gio can ship this week and resell to any agency running Atlassian automations.</p><p class="field"><strong>First step</strong>Grep one client's Atlassian automation codebase for REST calls ending in "/" today and count how many would break on Dec 8.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-app">App</span>
+
+<h3>SEC Scaled-Disclosure Eligibility Calculator</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Effective Nov 4, the SEC raised its "smaller reporting company" thresholds roughly 20x, to $1 billion revenue and 3,600 employees, from $47 million and 1,500. Source: <a href="https://bradyware.com/sba-rule-changes-2026/" rel="noopener">bradyware.com</a></p><p class="field"><strong>The idea</strong>Small calculator app that checks whether a company now newly qualifies for reduced SEC disclosure requirements under the new thresholds and lists exactly which filing burdens it can drop.</p><p class="field"><strong>Why you</strong>A one-page checklist/calculator app is a weekend build, and the audience (small-cap finance teams and their outside accountants) pays well for a clear yes/no on compliance relief.</p><p class="field"><strong>First step</strong>Build the threshold-comparison logic today using the two published number pairs and test it against a known small-cap company's public filings.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Vendor Breach Blast-Radius Checker</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Logistics carrier Saia disclosed a Dec 3 breach claimed by the Emperador group, the same week DoorDash disclosed attackers used AI automation tools to pull customer and driver data. Source: <a href="https://classaction.org/data-breach-lawsuits/saia-december-2026/" rel="noopener">classaction.org</a></p><p class="field"><strong>The idea</strong>Agent that checks a client's vendor list against newly disclosed breaches, flags which vendors touch the client's own data, and drafts the notification and next-steps checklist.</p><p class="field"><strong>Why you</strong>Narrow and agent-shaped, with a recurring need since vendor breaches keep landing weekly, and it builds on compliance-monitoring patterns Gio has already shipped.</p><p class="field"><strong>First step</strong>Pull one client's current vendor list and manually check it against this week's two disclosed breaches to see if the match-and-flag logic is worth automating.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>Holiday Play Kitchens Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Searches for play kitchens are up roughly 5,000% this holiday season per retail trend coverage, with premium toy brands racing to capture the spike. Source: <a href="https://www.thestreet.com/retail/sams-club-play-kitchen-christmas-2026-gift" rel="noopener">thestreet.com</a></p><p class="field"><strong>The idea</strong>Same-day content and listing-copy sprint for toy retailers and boutique shops riding the play-kitchen search breakout before the holiday window closes.</p><p class="field"><strong>Why you</strong>The exact trend-jack sprint format Gio has run all year, just pointed at this week's breakout product with a hard December deadline forcing fast turnaround.</p><p class="field"><strong>First step</strong>Draft one sample listing-copy rewrite for a play kitchen product today and pitch it to a local toy or baby-goods retailer this week.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI Cloud-Spend Circuit-Breaker Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A developer reported that Google Cloud's Vertex AI spend alert fired 10 hours late, letting a runaway job rack up a $76,000 bill that landed the developer in collections, a story that hit the Hacker News front page today. Source: <a href="https://reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/" rel="noopener">reddit.com/r/googlecloud</a></p><p class="field"><strong>The idea</strong>Funded infrastructure layer enforcing real-time, hard spend caps across every major cloud AI provider at once, killing a runaway job the instant it crosses a preset dollar line instead of relying on each vendor's own delayed alerting.</p><p class="field"><strong>Scale</strong>Needs direct billing-API integration deals with every major cloud vendor and the trust of finance teams to act as a kill switch on live infrastructure, a category-defining bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Open-vs-Closed Model Gap Index Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A deep-dive post asking "how far behind are open-weight models?" hit 727 points and 574 comments on Hacker News today, exposing how little rigorous, continuously-updated measurement exists on the actual closed-versus-open capability gap. Source: <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" rel="noopener">sebastianraschka.com</a></p><p class="field"><strong>The idea</strong>Category-defining public benchmark authority that continuously runs frontier closed models and the latest open-weight releases against the same real-world task suite and publishes the gap as the industry's reference index.</p><p class="field"><strong>Scale</strong>Needs ongoing compute budget to run every major model release against a maintained task suite plus the credibility to be trusted as a neutral arbiter, a funded research-lab-scale undertaking.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI-Automated Intrusion Early-Warning Grid</h3>
+</div>
+<p class="field"><strong>Trigger</strong>DoorDash disclosed Dec 3 that attackers used AI automation tools to pull customer and driver data, the same week logistics carrier Saia disclosed its own breach, both signaling AI-tooled intrusion is now routine rather than novel. Source: <a href="https://blog.cybernexora.com/doordash-data-breach-ai-cyberattack/" rel="noopener">blog.cybernexora.com</a></p><p class="field"><strong>The idea</strong>Funded, agent-driven detection grid correlating AI-automated intrusion signatures across participating companies in real time, flagging an attack pattern the moment it appears anywhere in the network instead of each company discovering its own breach alone.</p><p class="field"><strong>Scale</strong>Requires live data-sharing agreements across competing companies and continuous monitoring infrastructure at internet scale, a funded security-consortium-level bet.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>

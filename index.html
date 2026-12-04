@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-12-03</title>
+<title>Ideas 2026-12-04</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,118 +154,118 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Thursday, December 3, 2026</h1>
-<nav class="nav"><a href="./2026-12-02.html">&larr; Wed, Dec 2</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Friday, December 4, 2026</h1>
+<nav class="nav"><a href="./2026-12-03.html">&larr; Thu, Dec 3</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>NSA Post-Quantum Advisory Client Scan</h2>
-<p>The NSA's advisory today to immediately transition to post-quantum cryptography is the kind of urgent, authoritative trigger that writes its own sales pitch. A narrow Claude Code skill scanning a client's crypto usage and citing the advisory by name turns a 2,449-point news story into a same-week audit-sprint opener.</p>
+<h2>Remove.bg Shutdown Rescue Sprint</h2>
+<p>Remove.bg's self-serve API went dark on December 1, and anyone still calling it directly has a broken workflow sitting in production right now. It's the cleanest kind of trigger this system can produce: a hard, dated failure with an obvious same-day fix (swap in an open background-removal model) and immediate willingness to pay. Today's top pick because the signal is concrete, the fix is a day of work, and the clock already started three days ago.</p>
 </div>
-<article id="idea-2026-12-03-2" class="idea">
+<article id="idea-2026-12-04-2" class="idea">
 <div class="idea-head">
 <span class="num">02</span>
-<span class="badge type-agent">Agent</span>
-
-<h3>X/Grok Conversation Exposure Auditor</h3>
-</div>
-<p class="field"><strong>Trigger</strong>X's updated terms of service, effective this week, now treats conversations with Grok as public data by default. Source: <a href="https://www.businesstomark.com/x-terms-of-service-2026-update-explained/" rel="noopener">BusinessToMark</a></p><p class="field"><strong>The idea</strong>A narrow agent that reviews a client business's X/Grok chat history for anything sensitive (pricing, client names, internal strategy) that just became public under the new terms, and drafts a lockdown-and-migrate plan.</p><p class="field"><strong>Why you</strong>One-off audit agent, no ongoing infrastructure, fits a single paid engagement you can close and deliver in days.</p><p class="field"><strong>First step</strong>Write the prompt that classifies a chat export line by line for "sensitive if public" and test it on a sample export.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-03-3" class="idea">
-<div class="idea-head">
-<span class="num">03</span>
 <span class="badge type-business">Business</span>
 
-<h3>EU AI Act SME Disclosure Catch-Up Sprint</h3>
+<h3>Gemini Cost-Shock Migration Sprint</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The EU AI Act's SME transparency requirement (synthetic-content disclosure plus mandatory staff AI-literacy training) came due December 2, and reporting suggests many of the 1.6 million affected SMEs missed it. Source: <a href="https://nakedpact.com/blog/ai-act-il-rinvio-una-trappola-per-le-pmi-le-scadenze-da-non-ignorare" rel="noopener">NakedPact</a></p><p class="field"><strong>The idea</strong>A fixed-price rush sprint for US-based SMBs selling into the EU: generate the disclosure language, the literacy-training outline, and a dated remediation memo showing the gap is now closed.</p><p class="field"><strong>Why you</strong>A packaged, same-week deliverable using the compliance-kit pattern you already run. The deadline having just passed adds urgency rather than removing it.</p><p class="field"><strong>First step</strong>Draft the disclosure-language template and training outline once, reusable per client.</p>
+<p class="field"><strong>Trigger</strong>Google deprecated Gemini 2.5 Pro/Flash on Dec 1 (silently auto-routing old calls to pricier Gemini 3.8-Flash) and raised Gemini 4 Argon pricing to $4/M input and $20/M output tokens, effective the same day. Source: <a href="https://theoptimist.news/google-gemini-account-bans-gemini-cli-api-key-update/" rel="noopener">theoptimist.news</a></p><p class="field"><strong>The idea</strong>Fixed-price sprint auditing a client's Gemini-pinned app for both the silent model-swap behavior change and the new pricing, then migrating the cheap-task calls onto Claude Haiku or an open-weight model where quality holds.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router pattern Gio already runs for his own stack, just pointed at someone else's unpinned Gemini calls.</p><p class="field"><strong>First step</strong>Search a target client's codebase for hardcoded "gemini-2.5" or unpinned "latest" model strings and estimate their new monthly bill under Argon pricing.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-4" class="idea">
+</article><article id="idea-2026-12-04-3" class="idea">
 <div class="idea-head">
-<span class="num">04</span>
-<span class="badge type-app">App</span>
-
-<h3>ChatGPTforce Exposure Checklist</h3>
-</div>
-<p class="field"><strong>Trigger</strong>Salesforce shipped ChatGPTforce today, a direct CRM-to-ChatGPT bridge. Source: <a href="https://theneuron.ai/digest/everything-that-happened-in-ai-today-december-3-2026" rel="noopener">The Neuron</a></p><p class="field"><strong>The idea</strong>A checklist app that walks a Salesforce admin through exactly which objects and fields ChatGPTforce can see once enabled, flagging PII and sensitive custom fields before they flip the switch.</p><p class="field"><strong>Why you</strong>Small, single-purpose app you can scope and ship in under a week. It sells itself to any Salesforce-using client nervous about turning this on.</p><p class="field"><strong>First step</strong>Map ChatGPTforce's documented object-access scopes against a sample Salesforce org's field list.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-03-5" class="idea">
-<div class="idea-head">
-<span class="num">05</span>
+<span class="num">03</span>
 <span class="badge type-skill">Skill</span>
 
-<h3>misa77 Storage Cost-Cutter Retrofit</h3>
+<h3>SOV-Omni Voice Agent Retrofit Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>misa77, a new compression library claiming up to 3x faster decompression than zstd with better ratios, hit the Hacker News front page today. Source: <a href="https://github.com/welcome-to-the-sunny-side/misa77/tree/main" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that swaps a storage- or bandwidth-heavy client's existing compression step for misa77 and measures the dollar savings on their actual data before and after.</p><p class="field"><strong>Why you</strong>Narrow, benchmarkable retrofit you can scope in a day or two and price on the measured savings.</p><p class="field"><strong>First step</strong>Run misa77 against a sample of one client's real data to get real before/after numbers.</p>
+<p class="field"><strong>Trigger</strong>Salesforce open-sourced SOV-Omni-1-Mini, a Whisper-plus-Gemma-4-31B voice model small teams can self-host instead of paying a proprietary voice API. Source: <a href="https://aienews.org/digest/2026-12-04/" rel="noopener">aienews.org</a></p><p class="field"><strong>The idea</strong>Claude Code skill that wires SOV-Omni-1-Mini into a client's existing phone-automation flow in place of a metered voice API, cutting the recurring per-minute bill close to zero.</p><p class="field"><strong>Why you</strong>Same bill-cutter retrofit pattern Gio has shipped repeatedly (ngrok, map tiles, Postgres), just applied to voice this time.</p><p class="field"><strong>First step</strong>Pull SOV-Omni-1-Mini's repo today, run one test call against a sample recording, and compare latency and quality to whatever voice API a target client currently pays for.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-6" class="idea">
+</article><article id="idea-2026-12-04-4" class="idea">
 <div class="idea-head">
-<span class="num">06</span>
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Atlassian Trailing-Slash Breakage Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Starting Dec 8, Atlassian's Automation REST API will return 403 Forbidden on any request with a trailing slash, breaking existing integrations with no warning beyond the changelog post. Source: <a href="https://developer.atlassian.com/changelog/" rel="noopener">developer.atlassian.com</a></p><p class="field"><strong>The idea</strong>Claude Code skill scanning a client's Jira/Confluence automation scripts for trailing-slash REST calls and patching them before the Dec 8 enforcement date silently breaks the integration.</p><p class="field"><strong>Why you</strong>A narrow, dated, mechanical scan-and-patch task, exactly the shape of skill Gio can ship this week and resell to any agency running Atlassian automations.</p><p class="field"><strong>First step</strong>Grep one client's Atlassian automation codebase for REST calls ending in "/" today and count how many would break on Dec 8.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
 <span class="badge type-app">App</span>
 
-<h3>GPU Rental Price-Spike Calculator</h3>
+<h3>SEC Scaled-Disclosure Eligibility Calculator</h3>
 </div>
-<p class="field"><strong>Trigger</strong>GPU and memory prices have doubled amid an ongoing shortage, per a report out today. Source: <a href="https://www.tokenpost.com/news/insights/67659" rel="noopener">TokenPost</a></p><p class="field"><strong>The idea</strong>A small calculator app where an AI-dependent business plugs in their current GPU rental/cloud-inference spend and gets a plain-number projection of what the price doubling does to their bill, plus a lock-in-now-versus-wait recommendation.</p><p class="field"><strong>Why you</strong>Simple, shippable-in-days lead-gen tool. It doubles as a conversation starter for your own audit/migration offers.</p><p class="field"><strong>First step</strong>Pull current spot-price data for 2-3 major GPU rental providers to seed the calculator's baseline.</p>
+<p class="field"><strong>Trigger</strong>Effective Nov 4, the SEC raised its "smaller reporting company" thresholds roughly 20x, to $1 billion revenue and 3,600 employees, from $47 million and 1,500. Source: <a href="https://bradyware.com/sba-rule-changes-2026/" rel="noopener">bradyware.com</a></p><p class="field"><strong>The idea</strong>Small calculator app that checks whether a company now newly qualifies for reduced SEC disclosure requirements under the new thresholds and lists exactly which filing burdens it can drop.</p><p class="field"><strong>Why you</strong>A one-page checklist/calculator app is a weekend build, and the audience (small-cap finance teams and their outside accountants) pays well for a clear yes/no on compliance relief.</p><p class="field"><strong>First step</strong>Build the threshold-comparison logic today using the two published number pairs and test it against a known small-cap company's public filings.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-7" class="idea">
+</article><article id="idea-2026-12-04-6" class="idea">
 <div class="idea-head">
-<span class="num">07</span>
+<span class="num">06</span>
 <span class="badge type-agent">Agent</span>
 
-<h3>Laid-Off Tech Talent Sourcing Agent</h3>
+<h3>Vendor Breach Blast-Radius Checker</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Tech industry layoffs crossed 240,000 for 2026 as AI reshapes the workforce, per a report out today. Source: <a href="https://www.reputetoday.com/news/global-tech-layoffs-cross-240000-in-2026-as-ai-reshapes-the-future-of-work/11871/" rel="noopener">Repute Today</a></p><p class="field"><strong>The idea</strong>An agent that scans "who's hiring"/"open to work" threads and posts for recently laid-off senior engineers, scores their fit against your own overflow-work needs, and drafts the outreach.</p><p class="field"><strong>Why you</strong>Turns the layoff wave into direct leverage for your own solo-operator capacity instead of a client pitch: cheap fractional help exactly when you need to scale past one person.</p><p class="field"><strong>First step</strong>Run the scan once against this week's threads and see what the candidate list actually looks like.</p>
+<p class="field"><strong>Trigger</strong>Logistics carrier Saia disclosed a Dec 3 breach claimed by the Emperador group, the same week DoorDash disclosed attackers used AI automation tools to pull customer and driver data. Source: <a href="https://classaction.org/data-breach-lawsuits/saia-december-2026/" rel="noopener">classaction.org</a></p><p class="field"><strong>The idea</strong>Agent that checks a client's vendor list against newly disclosed breaches, flags which vendors touch the client's own data, and drafts the notification and next-steps checklist.</p><p class="field"><strong>Why you</strong>Narrow and agent-shaped, with a recurring need since vendor breaches keep landing weekly, and it builds on compliance-monitoring patterns Gio has already shipped.</p><p class="field"><strong>First step</strong>Pull one client's current vendor list and manually check it against this week's two disclosed breaches to see if the match-and-flag logic is worth automating.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-8" class="idea swing">
+</article><article id="idea-2026-12-04-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>Holiday Play Kitchens Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Searches for play kitchens are up roughly 5,000% this holiday season per retail trend coverage, with premium toy brands racing to capture the spike. Source: <a href="https://www.thestreet.com/retail/sams-club-play-kitchen-christmas-2026-gift" rel="noopener">thestreet.com</a></p><p class="field"><strong>The idea</strong>Same-day content and listing-copy sprint for toy retailers and boutique shops riding the play-kitchen search breakout before the holiday window closes.</p><p class="field"><strong>Why you</strong>The exact trend-jack sprint format Gio has run all year, just pointed at this week's breakout product with a hard December deadline forcing fast turnaround.</p><p class="field"><strong>First step</strong>Draft one sample listing-copy rewrite for a play kitchen product today and pitch it to a local toy or baby-goods retailer this week.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-04-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
 <span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>National Post-Quantum Transition Authority</h3>
+<h3>AI Cloud-Spend Circuit-Breaker Authority</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The NSA's advisory to immediately transition to post-quantum cryptography, combined with Cloudflare's public 2027 PQC roadmap and the WireGuard project's own post-quantum rework, signals a mandatory infrastructure-wide migration is now starting in earnest. Source: <a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener">Cloudflare</a></p><p class="field"><strong>Scale</strong>A funded authority coordinating and certifying critical infrastructure's PQC migration nationally would be a multi-year, multi-team undertaking, well beyond a solo build, but the NSA's own urgency makes the timing real.</p>
+<p class="field"><strong>Trigger</strong>A developer reported that Google Cloud's Vertex AI spend alert fired 10 hours late, letting a runaway job rack up a $76,000 bill that landed the developer in collections, a story that hit the Hacker News front page today. Source: <a href="https://reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/" rel="noopener">reddit.com/r/googlecloud</a></p><p class="field"><strong>The idea</strong>Funded infrastructure layer enforcing real-time, hard spend caps across every major cloud AI provider at once, killing a runaway job the instant it crosses a preset dollar line instead of relying on each vendor's own delayed alerting.</p><p class="field"><strong>Scale</strong>Needs direct billing-API integration deals with every major cloud vendor and the trust of finance teams to act as a kill switch on live infrastructure, a category-defining bet, not a weekend build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-9" class="idea swing">
+</article><article id="idea-2026-12-04-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
-<span class="badge type-agent">Agent</span>
+<span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Independent AI Kill-Chain Oversight Authority</h3>
+<h3>Open-vs-Closed Model Gap Index Authority</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Airwars published "Anatomy of an AI Kill Chain" today, a detailed look at how AI is being integrated into military decision pipelines. Source: <a href="https://ai-killchain.airwars.org" rel="noopener">Airwars</a></p><p class="field"><strong>Scale</strong>An independent, agent-driven body auditing military AI targeting and decision systems for accountability gaps would need defense-sector access, legal standing, and serious funding: a category-defining institution, not a weekend build.</p>
+<p class="field"><strong>Trigger</strong>A deep-dive post asking "how far behind are open-weight models?" hit 727 points and 574 comments on Hacker News today, exposing how little rigorous, continuously-updated measurement exists on the actual closed-versus-open capability gap. Source: <a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html" rel="noopener">sebastianraschka.com</a></p><p class="field"><strong>The idea</strong>Category-defining public benchmark authority that continuously runs frontier closed models and the latest open-weight releases against the same real-world task suite and publishes the gap as the industry's reference index.</p><p class="field"><strong>Scale</strong>Needs ongoing compute budget to run every major model release against a maintained task suite plus the credibility to be trusted as a neutral arbiter, a funded research-lab-scale undertaking.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-03-10" class="idea swing">
+</article><article id="idea-2026-12-04-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
-<span class="badge type-app">App</span>
+<span class="badge type-agent">Agent</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>GPU-Native Formal Verification Platform</h3>
+<h3>AI-Automated Intrusion Early-Warning Grid</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Warpspec, a GPU-accelerated TLA+ model checker running 4,600x faster than the standard TLC checker, hit Hacker News today. Source: <a href="https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/" rel="noopener">praveenperera.com</a></p><p class="field"><strong>Scale</strong>Making GPU-native formal verification the default pre-deployment gate for safety-critical and autonomous-agent software industry-wide would require a dedicated research and tooling team: a platform bet, not a quick skill.</p>
+<p class="field"><strong>Trigger</strong>DoorDash disclosed Dec 3 that attackers used AI automation tools to pull customer and driver data, the same week logistics carrier Saia disclosed its own breach, both signaling AI-tooled intrusion is now routine rather than novel. Source: <a href="https://blog.cybernexora.com/doordash-data-breach-ai-cyberattack/" rel="noopener">blog.cybernexora.com</a></p><p class="field"><strong>The idea</strong>Funded, agent-driven detection grid correlating AI-automated intrusion signatures across participating companies in real time, flagging an attack pattern the moment it appears anywhere in the network instead of each company discovering its own breach alone.</p><p class="field"><strong>Scale</strong>Requires live data-sharing agreements across competing companies and continuous monitoring infrastructure at internet scale, a funded security-consortium-level bet.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
