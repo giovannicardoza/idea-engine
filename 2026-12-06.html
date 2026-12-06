@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-06</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Sunday, December 6, 2026</h1>
+<nav class="nav"><a href="./2026-12-05.html">&larr; Sat, Dec 5</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>PA AI Deceptive Advertising Act Compliance Kit</h2>
+<p>Pennsylvania's AI Deceptive Advertising Act takes effect Dec 21, the first broad US state law creating ad liability for any AI use, not just deepfakes. That's a 15-day deadline hitting every digital marketer in the state, a classic fixed-price compliance-kit window Gio has converted before.</p>
+</div>
+<article id="idea-2026-12-06-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>AI Token-Spend Forecast &amp; Cap Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Techaisle's 2026 SMB tech-priorities survey names "Token Shock," unpredictable usage-based AI consumption costs, as SMBs' top budget concern for AI adopters. Source: <a href="https://www.techaisle.com/blog/668-2026-smb-top-10-business-issues-tech-priorities-agentic-ai-shift" rel="noopener">Techaisle</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that reads a client's historical AI API usage, projects next month's bill under current growth, and flags when it's about to cross a set budget ceiling before the invoice arrives.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router skill Gio already built and sells; same lane, forecasting instead of just routing.</p><p class="field"><strong>First step</strong>Pull one client's last 3 months of API usage logs and build the forecast model against them today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-business">Business</span>
+
+<h3>Teen-Audience Feed Rewrite Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A legal settlement rolling out this month lets Instagram users aged 13-17 opt into chronological-only feeds, so brands lose algorithmic amplification for any under-18 audience segment starting now. Source: <a href="https://www.archyde.com/instagram-lets-us-teens-opt-out-of-algorithmic-feeds-under-legal-settlement/" rel="noopener">Archyde</a></p><p class="field"><strong>The idea</strong>A same-week content-strategy rewrite for brands whose audience skews teen, repositioning posting cadence and format around a chronological feed instead of algorithmic reach.</p><p class="field"><strong>Why you</strong>Fits Gio's copywriting/marketing-services lane and his proven content-strategy-rewrite pattern.</p><p class="field"><strong>First step</strong>Identify one teen-skewing brand client and audit their current posting cadence against a chronological-only model today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Photo-to-Spreadsheet Intake Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Today's Show HN launch of Image to Excel demonstrates reliable table extraction straight from photos of handwritten or printed data. Source: <a href="https://imagetoexcel.io/" rel="noopener">Image to Excel</a></p><p class="field"><strong>The idea</strong>A narrow agent that turns a photographed inventory count, inspection log, or intake form into a structured spreadsheet row, built for one specific SMB use case rather than the general tool.</p><p class="field"><strong>Why you</strong>Classic narrow-agent-for-a-boring-niche play, buildable in days on top of an existing vision-to-structured-data pattern.</p><p class="field"><strong>First step</strong>Pick one client's paper-based intake process and test the extraction accuracy on a real photo today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Claude for Chrome Workflow Onboarding Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Claude for Chrome shipped as a browser extension this week, putting Claude directly into a client's existing tab-based workflow instead of a separate app. Source: <a href="https://www.elitegrowthmarketing.com/blog/new-ai-tools-december-2026" rel="noopener">Elite Growth Marketing</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-week setup package scoping exactly which of a client's repetitive browser tasks Claude for Chrome should automate, plus the guardrails and SOP for it.</p><p class="field"><strong>Why you</strong>Matches Gio's recurring "Claude-for-X Concierge Setup" pattern, proven playbook, new trigger.</p><p class="field"><strong>First step</strong>Install the extension today and map it against one existing client's three most repetitive browser tasks.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>ROOTKey MCP Permission Scoping Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>ROOTKey MCP launched on Product Hunt today with a permissions-managed model for AI assistant connectors, scoping exactly what each MCP server can touch. Source: <a href="https://rootkey.ai/platform/mcp/" rel="noopener">ROOTKey</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a client's existing MCP server list and retrofits granular, per-tool permission scopes modeled on ROOTKey's pattern, without requiring a migration off their current servers.</p><p class="field"><strong>Why you</strong>Extends Gio's own agent-guardrail work; same muscle, applied to a fresh, dated trigger.</p><p class="field"><strong>First step</strong>Run the audit against one of Gio's own MCP connectors today and document the scoping gaps it finds.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Niche-Vocabulary Dictation Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Wispr Flow shipped Canto-2 this week, a speech-to-text model roughly 10x larger than its predecessor, pushing dictation accuracy into specialized jargon it previously mangled. Source: <a href="https://wisprflow.ai/" rel="noopener">Wispr Flow</a></p><p class="field"><strong>The idea</strong>A narrow agent fine-tuning a dictation pipeline on one client's jargon-heavy vocabulary (legal, medical, trades) using Canto-2 as the base, replacing a current mis-transcribing tool.</p><p class="field"><strong>Why you</strong>Narrow, dated trigger turned into a one-client retrofit, Gio's established bill-cutter/model-swap lane.</p><p class="field"><strong>First step</strong>Record one sample dictation session from a jargon-heavy client and benchmark Canto-2's accuracy against their current tool today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Rival AI Lab Coordination Clearinghouse</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Anthropic and OpenAI issued a rare joint statement today on cryptography readiness, a direct coordination move between two competing frontier labs that almost never happens. Source: <a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener">Anthropic</a></p><p class="field"><strong>The idea</strong>A neutral clearinghouse formalizing cross-lab technical coordination for shared infrastructure risks (crypto migration today, safety incidents or benchmark integrity tomorrow), so competing labs have a standing channel instead of one-off joint statements.</p><p class="field"><strong>Scale</strong>Every frontier lab shares systemic infrastructure risk regardless of competitive position; a standing coordination body would sit underneath the entire industry the way ICANN sits underneath domain naming.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Post-Hyper-Threading Secure CPU Design Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Intel confirmed today that the Hyper-Threading flaw across Alder Lake, Raptor Lake, and Meteor Lake chips is permanent and unfixable, a durability admission across multiple chip generations. Source: <a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m" rel="noopener">TLDR Daily News</a></p><p class="field"><strong>The idea</strong>A funded chip venture designing a secure-by-default simultaneous-multithreading alternative for security-sensitive workloads, positioned directly against Intel's now-permanent vulnerability.</p><p class="field"><strong>Scale</strong>Replacing SMT at the silicon level for an entire chip generation's security-conscious buyers is a multi-year, capital-intensive bet no solo builder can touch, but a permanence admission like this is exactly what attracts serious chip-design capital.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-06-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal AI-Native Phone Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Toat launched today pairing an AI assistant with its own dedicated phone hardware, a phone-replacement bet distinct from software-only assistants. Source: <a href="https://toat.bot/" rel="noopener">Toat</a></p><p class="field"><strong>The idea</strong>A category-defining hardware-plus-AI platform building a true phone replacement, an AI-native device with a carrier-agnostic connectivity layer, not just an assistant bolted onto an existing phone.</p><p class="field"><strong>Scale</strong>Replacing the smartphone as the dominant personal-computing form factor requires hardware manufacturing, carrier relationships, and OS-level control, a multi-year, heavily-funded bet, but today's early entrant proves real appetite to try.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
