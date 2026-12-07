@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-07</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Monday, December 7, 2026</h1>
+<nav class="nav"><a href="./2026-12-06.html">&larr; Sun, Dec 6</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Exchange CVE Rush Patch Audit</h2>
+<p>Microsoft disclosed CVE-2026-145693 today, a CVSS 9.3 zero-day in Exchange Server already under active exploitation, hitting one of the most widely deployed on-prem email platforms in the SMB world. It is the sharpest trigger on the board: a dated, severe, already-exploited vulnerability with an obvious same-day fix, exactly the shape of rush-patch sprint that has converted into billable work every time it has shown up this year.</p>
+</div>
+<article id="idea-2026-12-07-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Veeam Backup Exposure Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A critical CVSS 9.0 remote-code-execution flaw in Veeam Service Provider Console is being actively exploited, hitting backup infrastructure widely used by MSPs and SMBs. Source: <a href="https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-06/" rel="noopener">Cloud Security Alliance</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's Veeam Service Provider Console version and config for the vulnerable pattern and drafts the patch plan in one pass.</p><p class="field"><strong>Why you</strong>Same rush-patch-as-a-skill shape you've run for WP Rocket and Ruby2Shell, reusable across every Veeam-running client, aimed at backup infrastructure nobody audits until it's already breached.</p><p class="field"><strong>First step</strong>Pull the CVE advisory today and write the version-check logic as a skill.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-business">Business</span>
+
+<h3>Pipedream Rescue &amp; Key-Rotation Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Pipedream took its entire platform offline Dec 4 after attackers exploited a workspace-invitation flaw to steal source code and static API keys, leaving every workflow built on it both dead and potentially compromised. Source: <a href="https://breachnews.com/breaches/pipedream-workspace-invitation-flaw-api-key-breach/" rel="noopener">BreachNews</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day sprint finding every client automation still wired to Pipedream, rotating any exposed API keys, and rebuilding the dead workflow as a plain Claude Code script with no third-party platform in the middle.</p><p class="field"><strong>Why you</strong>Exactly the narrow, urgent, same-day fix pattern you've run for remove.bg and the OpenAI Agent Builder sunset, and Claude Code can replace most Pipedream glue-code workflows directly with no new infra.</p><p class="field"><strong>First step</strong>Grep your own and any client codebases for Pipedream webhook URLs or API keys today and confirm which integrations are still live.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>OpenPencil Figma Bill-Cutter Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>OpenPencil launched on Product Hunt today, an open-source self-hosted Figma alternative with real-time P2P editing and bidirectional .fig import. Source: <a href="https://producthunt.com/products/openpencil" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A Claude Code skill auditing a client's Figma seat spend, then standing up a self-hosted OpenPencil instance and migrating their active files where fidelity holds.</p><p class="field"><strong>Why you</strong>Same bill-cutter retrofit shape you've run against ngrok, Postgres, and self-hosted git forges, this time aimed at a design-tool line every small agency pays for monthly without shopping around.</p><p class="field"><strong>First step</strong>Install OpenPencil today and import one of your own .fig files to confirm fidelity holds before pitching a client migration.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Gemini 4 Live Front-Desk Interpreter Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Google shipped Gemini 4 Live and Live Translate today, real-time speech translation across 70+ languages at latency low enough for a live conversation. Source: <a href="https://producthunt.com/products/google-gemini-4-live" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent running on a tablet at a small clinic, restaurant, or retail front desk that live-translates a walk-in's spoken request into the staff's language and back, replacing the need for a bilingual hire on every shift.</p><p class="field"><strong>Why you</strong>A clean, scoped single-location agent build, narrow enough to ship and demo in days, for a client type (local service business with a non-English-speaking customer base) you can find and pitch immediately.</p><p class="field"><strong>First step</strong>Run Gemini 4 Live through one real two-language conversation today and time the actual latency before promising a client it works live.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-app">App</span>
+
+<h3>Instagram Reel Affiliate Tagging Auditor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Instagram now lets creators embed up to 30 Amazon products directly inside a Reel, a brand-new shoppable-content feature with no established best-practice playbook yet. Source: <a href="https://bluehaloagency.com/news/social-media-trends-december-2026/" rel="noopener">Blue Halo Agency</a></p><p class="field"><strong>The idea</strong>A small app that scans a creator or brand's planned Reel script, auto-suggests which Amazon products to tag and in what order, and flags any FTC-disclosure gap in the caption before posting.</p><p class="field"><strong>Why you</strong>Sits directly in your copywriting/marketing-services lane, extending your existing disclosure-auditor pattern onto a feature that shipped with no competing tool built for it yet.</p><p class="field"><strong>First step</strong>Pull one client's or your own last 5 Reels today and manually test which Amazon products you'd tag and where.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>Motn Video Ad Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Motn 2.0 launched on Product Hunt today, letting anyone create and canvas-edit video ads directly inside Claude or ChatGPT without a separate video tool. Source: <a href="https://producthunt.com/products/motn" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-day sprint producing a client's next video ad entirely inside Motn, using your existing ad-hook and copywriting work as the script input.</p><p class="field"><strong>Why you</strong>Direct extension of your ad-creation and copywriting lane, same output you already sell, now with a same-day production tool that shipped today.</p><p class="field"><strong>First step</strong>Run one of your own past ad scripts through Motn today and time how long a finished cut actually takes.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI-Cryptography Research Governance Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Reuters reported today that the NSA is weighing restrictions on AI-powered cryptography research, the first sign a national-security agency sees AI-driven crypto discovery itself as a risk to manage, not just a tool to adopt. Source: <a href="https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/" rel="noopener">Reuters</a></p><p class="field"><strong>The idea</strong>An agent-driven governance and certification body auditing which AI systems and labs are running cryptography research, classifying the sensitivity of what they find, and giving regulators a standing compliance layer instead of case-by-case review.</p><p class="field"><strong>Scale</strong>Needs direct standing with national-security agencies and the major AI labs doing frontier cryptography research at once, a specialist-institution bet, but today's advisory is the first real signal this becomes mandatory.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Operational-Outage Insurance Underwriting Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Delta suffered its second tech outage in 11 days this week, and industry tracking puts December's cumulative tech-outage losses above $6 billion already, a cost now exceeding some natural-disaster categories. Source: <a href="https://wgy.iheart.com/content/2026-12-03-delta-faces-second-tech-outage-delays-early-morning-flights/" rel="noopener">iHeart</a></p><p class="field"><strong>The idea</strong>A funded underwriting company insuring airlines, hospitals, and other outage-exposed operators against recurring tech-failure losses, pricing risk off real incident-frequency data instead of generic business-interruption policies.</p><p class="field"><strong>Scale</strong>Needs actuarial infrastructure and reinsurance-market relationships at a scale no solo builder can touch, but the sheer dollar size of December's outage losses alone makes the underwriting math real today.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-07-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal Browser-Native OS Runtime</h3>
+</div>
+<p class="field"><strong>Trigger</strong>WasmDroid shipped today, running a full Android build directly inside a browser tab via WebAssembly with no install step, proof that an entire mobile OS can now live purely as a web asset. Source: <a href="https://wasmdroid.dev/" rel="noopener">WasmDroid</a></p><p class="field"><strong>The idea</strong>A category-defining runtime and distribution platform letting any operating system or app environment load instantly inside a browser tab, collapsing install friction for an entire category of software distribution.</p><p class="field"><strong>Scale</strong>Needs deep browser-engine partnerships and a genuinely new distribution standard embraced industry-wide, a platform-scale bet, but today's working demo proves the technical floor is already here.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
