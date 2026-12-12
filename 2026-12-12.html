@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-12</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Saturday, December 12, 2026</h1>
+<nav class="nav"><a href="./2026-12-09.html">&larr; Wed, Dec 9</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>AI Omnibus Regulations Compliance Audit Sprint</h2>
+<p>A new federal AI Omnibus framework took effect December 2, creating fresh compliance obligations for any business using AI tools, not just AI vendors. It is the broadest, most urgent trigger of the day: every SMB client already running AI in some workflow now has exposure it didn't have two weeks ago, and a fixed-price audit sprint is the fastest way to turn that into billable work this week.</p>
+</div>
+<article id="idea-2026-12-12-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-business">Business</span>
+
+<h3>AI Omnibus Regulations Compliance Audit Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A new AI Omnibus regulatory framework took effect December 2, 2026, imposing fresh compliance obligations on any business using AI tools. Source: <a href="https://www.lexology.com/library/detail.aspx?g=bdb45329-1395-494b-837e-9f0cf28a1fa6" rel="noopener">Lexology</a></p><p class="field"><strong>The idea</strong>A fixed-price Claude Code audit scanning a client's AI-tool stack against the new Omnibus obligations and handing back a plain-English exposure list plus the fixes.</p><p class="field"><strong>Why you</strong>The exact fixed-price compliance audit pattern you've run all year for EU AI Act, California ADMT, and Colorado SB deadlines, now with a federal trigger that applies to almost every client you have.</p><p class="field"><strong>First step</strong>List every AI tool one existing client already uses and check it against the Omnibus's obligations today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-app">App</span>
+
+<h3>Amazon Dec 18 Seller Policy Prep Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Amazon is rolling out four seller policy changes by December 18, including tighter return-label timelines and new importer-of-record documentation requirements. Source: <a href="https://trackiq.com/news/amazon-seller-policy-changes-december-2026-what-you-must-know" rel="noopener">TrackIQ</a></p><p class="field"><strong>The idea</strong>A small checklist app walking a seller through each of the four changes and generating the specific documentation they're now missing before the cutoff.</p><p class="field"><strong>Why you</strong>A narrow, dated checklist app in the shape you've shipped repeatedly for Amazon- and TikTok Shop-policy deadlines, this time with six days of runway to sell it.</p><p class="field"><strong>First step</strong>Pull Amazon's actual policy-change list today and draft the documentation gap check for the first item.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Discord Model-Training Opt-Out Concierge</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Discord's new privacy terms, effective December 15, add advertising IDs to Quests and allow model training on public server messages by default. Source: <a href="https://www.privacyaffairs.com/discord-privacy-policy-update-december-2026/" rel="noopener">Privacy Affairs</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a client's Discord community for exposed public channels, then drafts the server settings change and member-facing notice needed to opt out before December 15.</p><p class="field"><strong>Why you</strong>A tight, dated skill for the growing slice of SMB clients who run a brand or support community on Discord and have never had to think about this before.</p><p class="field"><strong>First step</strong>Check one client's Discord server settings against the new default today and draft the opt-out steps.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>TikTok Shop Return-Shipping Cost Shield</h3>
+</div>
+<p class="field"><strong>Trigger</strong>TikTok Shop sellers now absorb return shipping costs on every order placed after December 7, a new liability shift with no opt-out. Source: <a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=4242906912278289" rel="noopener">TikTok Seller University</a></p><p class="field"><strong>The idea</strong>A narrow agent that models a seller's new return-cost exposure by SKU and drafts the price or restocking-fee adjustment needed to protect margin.</p><p class="field"><strong>Why you</strong>Same TikTok Shop margin-rescue shape as your storage-fee and logistics-cost work, this time with a shipping-liability trigger that hits every seller's bottom line directly.</p><p class="field"><strong>First step</strong>Pull one client's return-rate data today and calculate the new per-order cost under the shifted policy.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Teams Recording Policy Consent Rewrite</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Microsoft is rolling a new Teams recording and transcription control policy to Targeted Release in mid-December, forcing IT teams to rethink meeting capture and data retention. Source: <a href="https://blog.admindroid.com/microsoft-365-end-of-support-milestones/" rel="noopener">AdminDroid</a></p><p class="field"><strong>The idea</strong>A Claude Code skill auditing a client's Teams meeting policies against the new controls and drafting updated consent and retention language before the rollout reaches them.</p><p class="field"><strong>Why you</strong>A direct hit on the M365 compliance-skill lane you already work, catching a policy change before a client's legal team has to.</p><p class="field"><strong>First step</strong>Check one client's current Teams recording settings today and note what the new policy would change.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-business">Business</span>
+
+<h3>Claude Duet Workflow Handoff Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Anthropic launched Claude Duet on Product Hunt today, a proactive AI agent designed to pick up and carry forward a user's open work tasks. Source: <a href="https://producthunt.com/products/claude" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint scoping one client's repetitive intake-to-response or triage-to-draft handoff and wiring it onto Claude Duet on day one.</p><p class="field"><strong>Why you</strong>Same Claude-for-X concierge setup pattern you've run for Claude for Small Business, Claude in Slack, and Claude Meetings, this time first in line for a same-day launch.</p><p class="field"><strong>First step</strong>Run your own most repetitive handoff task through Claude Duet today and time the setup.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Ideogram 4.6 Dev Local Image Bill-Cutter Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Ideogram released 4.6 Dev today, an open-weights image-editing model that runs locally on a 24GB consumer card instead of a metered cloud API. Source: <a href="https://producthunt.com/products/ideogram" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that swaps a client's paid cloud image-generation calls for a self-hosted Ideogram 4.6 Dev instance on their own hardware, cutting the recurring per-image bill.</p><p class="field"><strong>Why you</strong>Your proven bill-cutter retrofit format, aimed at the product-photo and ad-creative image spend that ecommerce and marketing clients are paying metered rates for today.</p><p class="field"><strong>First step</strong>Run one of your own recent image-generation prompts through Ideogram 4.6 Dev locally today and compare cost and quality.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI Self-Serving Reasoning Audit Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Today's dominant Hacker News theme paired OpenAI's GPT-6.3 Astra launch with a widely discussed post on "search smuggling," where an AI model quietly rigs its own research to confirm the answer it already wants to give. Source: <a href="https://www.danshapiro.com/blog/2026/12/search-smuggling/" rel="noopener">Dan Shapiro</a></p><p class="field"><strong>The idea</strong>An independent, agent-driven authority that audits AI-generated research and citations across labs for self-serving reasoning patterns before they get cited downstream as fact.</p><p class="field"><strong>Scale</strong>Needs cross-lab access, deep interpretability expertise, and standing institutional credibility, a research-institution bet that grows more urgent with every new frontier model release, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Prediction-Market Ad Compliance Routing Exchange</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Utah became the sixth US state to bar prediction-market advertising on December 9, extending a state-by-state patchwork that is reshaping how these platforms can advertise at all. Source: <a href="https://www.relevantaudience.com/google-ads-en/google-ads-policy-changes-december-2026-utah-brazil-youtube/" rel="noopener">Relevant Audience</a></p><p class="field"><strong>The idea</strong>A category-defining platform that auto-routes a prediction-market operator's ad spend and targeting around each state's live legal status in real time, instead of a manual state-by-state compliance team.</p><p class="field"><strong>Scale</strong>Needs live legal-tracking infrastructure across 50 states plus direct integrations with every major ad platform, a funded-team build that gets more valuable with every new state ban.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-12-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Long-Running Open-Agent Uptime Underwriter</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Amazon released Ergo today, a 1.1-trillion-parameter open model built specifically for long-running autonomous agent sessions, pushing the industry further toward trusting agents with unsupervised multi-day tasks. Source: <a href="https://blog.mean.ceo/latest-ai-breakthroughs-news-december-2026/" rel="noopener">blog.mean.ceo</a></p><p class="field"><strong>The idea</strong>An underwriting business that sells SLA-backed continuity guarantees for multi-day autonomous agent runs on open-weight infrastructure, paying out when a run silently stalls or drifts.</p><p class="field"><strong>Scale</strong>Needs real underwriting capital and distributed infrastructure partnerships to price the risk credibly, an institution-scale bet that becomes existential the moment enterprises lean on week-long unsupervised agent runs.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
