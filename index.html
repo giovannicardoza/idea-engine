@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-12-14</title>
+<title>Ideas 2026-12-15</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,118 +154,130 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Monday, December 14, 2026</h1>
-<nav class="nav"><a href="./2026-12-13.html">&larr; Sun, Dec 13</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Tuesday, December 15, 2026</h1>
+<nav class="nav"><a href="./2026-12-14.html">&larr; Mon, Dec 14</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>FedRAMP Continuous-Scanning Readiness Check</h2>
-<p>FedRAMP just flipped over 550 authorized cloud providers from monthly to continuous vulnerability scanning on December 7, a cadence shift most smaller CSPs' existing tooling and process were never built for. It is the strongest trigger on the board: a dated, high-stakes authorization requirement hitting a cloud/SaaS vendor base that pays well to avoid losing FedRAMP status, exactly the shape of compliance audit that has converted into billable work all year.</p>
+<h2>SBA Size-Standard Re-Qualification Scanner</h2>
+<p>The SBA's size-standards overhaul just finalized, cutting NAICS codes from 979 to 338 and raising the revenue cap to $1B and the headcount cap to 3,600 workers. Thousands of small businesses that assumed they didn't qualify for federal set-asides or SBA-backed loans are newly eligible overnight and don't know it yet, which makes this a clean, dated, fixed-price audit Gio can sell this week.</p>
 </div>
-<article id="idea-2026-12-14-2" class="idea">
+<article id="idea-2026-12-15-1" class="idea">
 <div class="idea-head">
-<span class="num">02</span>
+<span class="num">01</span>
 <span class="badge type-agent">Agent</span>
 
-<h3>Nudify-App Compliance Defense Audit</h3>
+<h3>SBA Size-Standard Re-Qualification Scanner</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The EU AI Act's ban on non-consensual intimate imagery (nudify apps) and CSAM generation is now in active enforcement, forcing any platform that accepts user-uploaded images to prove it has detection and prevention systems in place. Source: <a href="https://luwai.fr/en/resources/ai-act-interdiction-nudify-pme-2026-12-02" rel="noopener">luwai.fr</a></p><p class="field"><strong>The idea</strong>An agent that audits a client's UGC or image-upload feature for nudify-abuse vectors, then drafts the detection safeguards and policy language needed to show enforcement-ready compliance.</p><p class="field"><strong>Why you</strong>A narrow, sellable compliance-audit build in your existing lane, aimed at a liability nobody wants to discover after the fact given the CSAM-adjacent stakes.</p><p class="field"><strong>First step</strong>List which of your own or a client's apps accept user-uploaded images today and check the upload path for any existing abuse safeguard.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-14-3" class="idea">
-<div class="idea-head">
-<span class="num">03</span>
-<span class="badge type-skill">Skill</span>
-
-<h3>EU AI Act Machine-Readable Metadata Embedder</h3>
-</div>
-<p class="field"><strong>Trigger</strong>The EU AI Act's machine-readable labeling requirement for AI-generated text, image, and audio content took effect December 2, a technical embedding requirement distinct from any platform's visible on-post label. Source: <a href="https://www.lexology.com/library/detail.aspx?g=bdb45329-1395-494b-837e-9f0cf28a1fa6" rel="noopener">Lexology</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that wires C2PA-style machine-readable metadata directly into a client's AI-content generation pipeline (image, text, or audio output), so every piece it produces already carries the required tag at creation time.</p><p class="field"><strong>Why you</strong>A technical build distinct from the social-platform labeling audits you've already shipped, aimed at any client tool or workflow that generates AI content for EU users.</p><p class="field"><strong>First step</strong>Pick one of your own AI-generation pipelines today and wire in a C2PA metadata tag at the output step.</p>
+<p class="field"><strong>Trigger</strong>The SBA finalized its size-standards overhaul this month: NAICS codes cut from 979 to 338, revenue caps raised to $1B, headcount caps raised to 3,600 workers. Source: <a href="https://bradyware.com/sba-rule-changes-2026/" rel="noopener">Brady Ware</a></p><p class="field"><strong>The idea</strong>An agent that takes a client's NAICS code plus revenue and headcount, checks it against the new consolidated size standards, and flags newly unlocked eligibility for federal set-asides and SBA-backed loans.</p><p class="field"><strong>Why you</strong>Direct continuation of the compliance-sprint lane Gio has run dozens of times (SBA ownership-rule screener, SBSS pre-check). Narrow enough to ship as a single-purpose Claude Code agent in days.</p><p class="field"><strong>First step</strong>Pull the finalized NAICS crosswalk table and build the eligibility-check logic today.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-4" class="idea">
+</article><article id="idea-2026-12-15-2" class="idea">
 <div class="idea-head">
-<span class="num">04</span>
-<span class="badge type-business">Business</span>
-
-<h3>Jetson Thor Edge-Inference Bill-Cutter Sprint</h3>
-</div>
-<p class="field"><strong>Trigger</strong>NVIDIA shipped the Jetson Thor edge AI module at $3,499, undercutting what many clients currently pay in recurring cloud-inference fees for on-site vision or sensor workloads. Source: <a href="https://medium.com/@slc168/11-new-ai-tools-you-need-to-try-december-2026-462ce70ae847" rel="noopener">11 New AI Tools roundup</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint auditing a client's recurring cloud-vision or inference API spend (security cameras, product-photo analysis, sensor monitoring) and migrating the workload onto a one-time-cost Jetson Thor box on their own premises.</p><p class="field"><strong>Why you</strong>Same bill-cutter retrofit shape you've run against ngrok, Postgres, and map tiles, this time swapping a hardware purchase for a recurring API bill instead of swapping vendors.</p><p class="field"><strong>First step</strong>Pull one client's last three months of cloud-inference API spend today and estimate the Jetson Thor payback period.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-14-5" class="idea">
-<div class="idea-head">
-<span class="num">05</span>
+<span class="num">02</span>
 <span class="badge type-skill">Skill</span>
 
-<h3>Google Antigravity CLI Log-Bloat Auditor</h3>
+<h3>IDE Agent Handoff Fit-Check Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A Google Antigravity CLI bug burned 287 GB of disk writing a 25 MB debug log, a Hacker News-surfaced reminder that agentic CLI tools can silently fill a disk or spike a cloud storage bill with no warning. Source: <a href="https://github.com/google-antigravity/antigravity-cli/issues/1641" rel="noopener">GitHub issue</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's agentic CLI tooling configs (Antigravity, Claude Code, and similar) for runaway logging or disk-growth patterns before one silently fills a server disk or spikes a cloud bill.</p><p class="field"><strong>Why you</strong>Direct extension of your agent-guardrail and cost-monitoring lane, catching a failure mode none of your existing skills specifically check for.</p><p class="field"><strong>First step</strong>Check your own agentic CLI tools' log directories today for unexpected growth over the last week.</p>
+<p class="field"><strong>Trigger</strong>OpenAI shipped a native IDE-integrated coding agent (GPT-5) with local/cloud task handoff this month, the first direct challenger to Claude Code's own workflow model. Source: <a href="https://ucstrategies.com/news/new-ai-tools-december-2026/" rel="noopener">ucstrategies.com</a></p><p class="field"><strong>The idea</strong>A skill that benchmarks a client's current coding-agent setup against the new OpenAI IDE agent on cost, speed, and handoff friction for their actual repo, extending Gio's model-router pattern up a layer from model choice to agent-platform choice.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router skill Gio already built. Same comparison logic, one layer up the stack.</p><p class="field"><strong>First step</strong>Write a benchmark harness running the same task through both agents on a sample repo.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-6" class="idea">
+</article><article id="idea-2026-12-15-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-business">Business</span>
+
+<h3>AI 3D Product Mockup Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>OpenAI's GPT-6.3 Astra launched this week with native video and 3D-modeling generation. Source: <a href="https://news.ycombinator.com/item?id=50899404" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A same-day service turning one product photo into a 3D mockup or turntable render for small ecommerce sellers on Etsy or Amazon, built on Astra's new 3D capability.</p><p class="field"><strong>Why you</strong>Same fixed-price same-day sprint model Gio already runs for video and launch assets. Wraps a single new API capability, nothing more.</p><p class="field"><strong>First step</strong>Build a test pipeline turning one product photo into a mockup render today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-15-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Device-Sensor Keystroke-Leak Audit Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Researchers disclosed that MacBook motion sensors can infer keystrokes, a new unpatched side-channel. Source: <a href="https://news.ycombinator.com/item?id=50896804" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A Claude Code skill scanning a client's device fleet and installed-app list for apps requesting motion-sensor permissions that could exploit this side-channel, then drafting a mitigation policy.</p><p class="field"><strong>Why you</strong>Matches the recurring "scan for the new CVE, draft the fix" skill pattern Gio already runs. Fresh, narrow vulnerability, no ledger entry yet.</p><p class="field"><strong>First step</strong>Write the permission-audit checklist and a client-facing explainer today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-15-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Vlogmas Local-Business Content Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Vlogmas-format daily vlogging is this December's TikTok trend, already at 138.6M views. Source: <a href="https://www.socialpilot.co/blog/tiktok-trends" rel="noopener">SocialPilot</a></p><p class="field"><strong>The idea</strong>A same-day daily short-clip production service, in Vlogmas format, for local retailers and service businesses for the rest of December.</p><p class="field"><strong>Why you</strong>Fits the trend-jack same-day sprint pattern Gio already runs (Hugo Spritz, holiday play kitchens), with real seasonal urgency since the window closes end of month.</p><p class="field"><strong>First step</strong>Produce one sample Vlogmas-format clip for a local business today to pitch with.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-15-6" class="idea">
 <div class="idea-head">
 <span class="num">06</span>
-<span class="badge type-agent">Agent</span>
+<span class="badge type-business">Business</span>
 
-<h3>MedGemma 2 Clinic Intake Triage Agent</h3>
+<h3>Agent Observability Retrofit Sprint</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Google released MedGemma 2, an open healthcare-specialized model, on December 3. Source: <a href="https://medium.com/@slc168/11-new-ai-tools-you-need-to-try-december-2026-462ce70ae847" rel="noopener">11 New AI Tools roundup</a></p><p class="field"><strong>The idea</strong>A narrow agent for a small clinic that turns a patient's spoken or written intake note into a structured pre-visit summary for front-desk and nursing staff, built on MedGemma 2 instead of a general-purpose model.</p><p class="field"><strong>Why you</strong>A clean, scoped single-location agent build you can demo in days, for a client type (small medical/dental practices) that pays well for anything that saves front-desk time.</p><p class="field"><strong>First step</strong>Run one sample intake note through MedGemma 2 today and check whether the structured summary is accurate enough to show a clinic.</p>
+<p class="field"><strong>Trigger</strong>"AI Observability" is one of the fastest-growing enterprise search categories right now, up 9,300%. Source: <a href="https://explodingtopics.com/blog/trending-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A fixed-price sprint wiring lightweight cost, latency, and error tracing into a client's existing agent or skill stack, so failures surface before a customer hits them.</p><p class="field"><strong>Why you</strong>Direct extension of Gio's own Agent Performance Drift Monitor concept, packaged as a one-time sellable install instead of a standing skill.</p><p class="field"><strong>First step</strong>Pick one client agent and instrument it with basic tracing today as the demo case.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-7" class="idea">
+</article><article id="idea-2026-12-15-7" class="idea">
 <div class="idea-head">
 <span class="num">07</span>
-<span class="badge type-app">App</span>
+<span class="badge type-skill">Skill</span>
 
-<h3>Monid Free-Tier Social Listening Dashboard</h3>
+<h3>Client Demo Walkthrough Generator Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Monid launched today on Product Hunt offering free TikTok, YouTube, and Reddit scraping, undercutting the premium APIs most paid social-listening tools charge for. Source: <a href="https://www.producthunt.com/products/monid" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A small app wrapping Monid's free API behind a simple branded dashboard, letting a client track mentions and trends across TikTok, YouTube, and Reddit without a paid social-listening subscription.</p><p class="field"><strong>Why you</strong>Sits directly in your marketing-services lane, and the free API tier means the only cost to you is the build time.</p><p class="field"><strong>First step</strong>Pull one client's brand name through Monid's API today and compare the results against whatever paid tool they currently use.</p>
+<p class="field"><strong>Trigger</strong>TabRetake launched on Show HN today, automating reproducible recorded demo creation. Source: <a href="https://news.ycombinator.com/item?id=50890206" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that auto-generates a recorded, reproducible walkthrough of a finished build for client proposals and onboarding, replacing a live screen-share every time.</p><p class="field"><strong>Why you</strong>Gio writes proposals and onboarding docs constantly. This turns a one-off demo call into a reusable asset he can attach to every pitch.</p><p class="field"><strong>First step</strong>Wire the skill to record one existing client deliverable's walkthrough today.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-8" class="idea swing">
+</article><article id="idea-2026-12-15-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
-<span class="badge type-agent">Agent</span>
+<span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Universal Ambient Surveillance Detection Platform</h3>
+<h3>Autonomous Back-Office Operating Company</h3>
 </div>
-<p class="field"><strong>Trigger</strong>SØPHIA, an Android app that detects undercover police vehicles via their WiFi and Bluetooth signatures, surfaced today, proving consumer phones can already fingerprint covert devices in the wild. Source: <a href="https://www.thedrive.com/news/your-phone-can-spot-undercover-cop-cars-for-you-using-wifi-and-bluetooth" rel="noopener">The Drive</a></p><p class="field"><strong>The idea</strong>A category-defining consumer platform extending SØPHIA's signature-detection approach to the full range of covert surveillance devices (hidden cameras, drones, stalkerware beacons, rogue trackers), not just unmarked police vehicles.</p><p class="field"><strong>Scale</strong>Needs a continuously updated signature database across device classes and real trust with privacy and security researchers to stay ahead of adversaries, a platform-scale bet, not a weekend build.</p>
+<p class="field"><strong>Trigger</strong>Google shipped Gemini Agent this month, pushing toward fully autonomous multi-step task execution, the clearest signal yet that agentic AI is ready for continuous, unsupervised operation. Source: <a href="https://news.ycombinator.com/item?id=50893169" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A company running a client's entire back office (AP/AR, scheduling, support triage) on a fleet of continuously autonomous Gemini-Agent-class workers, with no human in the loop for routine operations.</p><p class="field"><strong>Scale</strong>Needs a funded team to build the reliability and oversight layer at enterprise scale. Not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-9" class="idea swing">
+</article><article id="idea-2026-12-15-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
 <span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Open-Source Maintainer Funding Infrastructure</h3>
+<h3>Sovereign Self-Hosted Cloud Platform for SMBs</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A widely discussed post today detailed how GitHub Sponsors still fails to get money to the open-source maintainers it was built to support, a systemic funding gap underneath the software the entire industry depends on. Source: <a href="https://tadhglewis.dev/github-sponsors-not-paid/" rel="noopener">tadhglewis.dev</a></p><p class="field"><strong>The idea</strong>A funded, vendor-neutral funding and payout infrastructure for open-source maintainers, built to actually close the gap GitHub Sponsors has left open for years.</p><p class="field"><strong>Scale</strong>Needs deep trust from both maintainers and corporate sponsors plus payment-infrastructure muscle at an ecosystem-wide scale, an institution-level bet, not a solo build.</p>
+<p class="field"><strong>Trigger</strong>Just Dashboard, a self-hosted Linux server control panel, is gaining real traction on Hacker News today as an alternative to cloud management platforms. Source: <a href="https://news.ycombinator.com/item?id=50885345" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A packaged, fully self-hosted cloud stack, compute, storage, and dashboards, that SMBs run on their own hardware instead of AWS or Azure, for data sovereignty and cost control.</p><p class="field"><strong>Scale</strong>Needs a funded engineering team to harden and support the stack across diverse SMB hardware. Not a weekend build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-14-10" class="idea swing">
+</article><article id="idea-2026-12-15-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
 <span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Universal Persistent-Agent Interop Standard</h3>
+<h3>AI-Native Physical Product Design Studio</h3>
 </div>
-<p class="field"><strong>Trigger</strong>OpenAI's ChatGPT Dots rolled out a persistent, always-on assistant across every tier today, the latest entry in a wave of competing always-on agents (alongside Claude's own Duet and Meetings) that all lock a user's background tasks into one vendor. Source: <a href="https://medium.com/@slc168/11-new-ai-tools-you-need-to-try-december-2026-462ce70ae847" rel="noopener">11 New AI Tools roundup</a></p><p class="field"><strong>The idea</strong>A category-defining interoperability standard letting a user's background tasks hand off between competing persistent agents (ChatGPT Dots, Claude Duet, and whatever ships next) instead of being locked into whichever vendor's always-on assistant they started with.</p><p class="field"><strong>Scale</strong>Needs simultaneous buy-in from directly competing AI labs to become a real standard rather than a wrapper, a standards-body-scale bet, not a weekend build.</p>
+<p class="field"><strong>Trigger</strong>GPT-6.3 Astra's new native 3D-modeling capability launched this week, generating manufacturable-looking 3D assets directly from a prompt. Source: <a href="https://news.ycombinator.com/item?id=50899404" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A design studio generating manufacturable 3D product designs straight from a text or photo prompt, bypassing traditional CAD entirely and feeding designs directly to manufacturing partners.</p><p class="field"><strong>Scale</strong>Needs real manufacturing partnerships and capital to de-risk the "actually manufacturable" claim at scale.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
