@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-16</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Wednesday, December 16, 2026</h1>
+<nav class="nav"><a href="./2026-12-15.html">&larr; Tue, Dec 15</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Ecommerce AI-Shopping Readiness Audit</h2>
+<p>AI-driven traffic to US retail sites is up 393% this year and Shopify orders placed through AI agents are up 560% year over year, with 29% of US shoppers now starting their holiday search inside an AI assistant instead of a search bar. Most small ecommerce sellers have never checked whether their product feed and site structure are even readable by an AI shopping agent, which turns this into a dated, high-stakes, high-money audit Gio can sell this week.</p>
+</div>
+<article id="idea-2026-12-16-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Ecommerce AI-Shopping Readiness Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>AI-driven traffic to US retail sites is up 393% in 2026 and Shopify orders placed through AI shopping agents are up 560% year over year, with 29% of US consumers now starting holiday shopping inside an AI assistant. Source: <a href="https://www.world-today-news.com/ai-alters-holiday-shopping-as-1-in-5-consumers-start-with-ai-spend-27-more/" rel="noopener">World Today News</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a Shopify or ecommerce client's product feed, structured data, and page copy for the specific gaps blocking AI shopping agents from finding and recommending their products, then drafts the fixes.</p><p class="field"><strong>Why you</strong>Direct extension of the AEO/agent-compatibility audit lane Gio already runs (Local Listing AEO Audit, Website Agent-Compatibility Audit), pointed at the exact channel now driving over a third more ecommerce orders.</p><p class="field"><strong>First step</strong>Pull one client's product feed today and check it against the structured-data fields AI shopping agents actually read.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>iOS Zero-Day Public Exploit Response Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A security researcher publicly released working exploit code for an iOS vulnerability today after Apple ignored responsible disclosure, putting a live attack path into anyone's hands. Source: <a href="https://github.com/lostfnm/hotd0g" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that checks a client's iOS fleet and MDM policy against the disclosed vulnerability, then drafts the mitigation and client-facing notice before wider exploitation spreads.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam), this time on a platform Gio hasn't billed against yet.</p><p class="field"><strong>First step</strong>Pull the exploit writeup today and check whether your own or one client's iOS devices are on an affected version.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Tech-Debt Exploit Surface Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A report out today shows AI-powered attack tools are now systematically exploiting accumulated technical debt at scale, effectively calling in margins on every unpatched dependency a business never got around to fixing. Source: <a href="https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/" rel="noopener">Krebs on Security</a></p><p class="field"><strong>The idea</strong>An agent that scans a client's codebase for the specific stale dependencies and deprecated patterns that AI attack tooling now targets automatically, then ranks them by real exploit likelihood instead of generic CVSS score.</p><p class="field"><strong>Why you</strong>Distinct from Gio's existing Technical Debt Scorecard (which prices engagements) since this one is a live security triage tool, same codebase-scanning muscle, new angle.</p><p class="field"><strong>First step</strong>Run the scan against your own or one client's repo today and see how many flagged items are actually AI-attack-tool-exploitable.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-business">Business</span>
+
+<h3>Arc Browser Shutdown Migration Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The Browser Company's Arc shuts down December 22, and Cra, an open-source Arc alternative, launched on Product Hunt today specifically to catch the stranded users. Source: <a href="https://producthunt.com/products/cra" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A same-day fixed-price sprint migrating a professional client's Arc spaces, extensions, and workflow setup to Cra or another vetted alternative before the six-day countdown to shutdown runs out.</p><p class="field"><strong>Why you</strong>Exactly the dead-platform rescue shape that converted for remove.bg, Pipedream, and Rocket, this time with a hard six-day deadline instead of a vague one.</p><p class="field"><strong>First step</strong>Export your own Arc spaces and bookmarks today and time how long a full migration to Cra actually takes.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-app">App</span>
+
+<h3>Live Product-Feed Ad Creative App</h3>
+</div>
+<p class="field"><strong>Trigger</strong>G-MOS launched on Product Hunt today, auto-generating self-updating ad creative directly from a seller's live product feed instead of a static design file. Source: <a href="https://producthunt.com/products/g-mos" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A small app wrapping G-MOS-style generation behind a branded dashboard so an ecommerce client's ad creative refreshes automatically whenever their product feed or trending items change, no manual re-design needed.</p><p class="field"><strong>Why you</strong>Sits directly in your marketing-services lane, pairs naturally with the ecommerce AI-shopping audit above, and the only build cost is wiring an existing feed to an existing generator.</p><p class="field"><strong>First step</strong>Pull one client's product feed today and run it through G-MOS to see how the auto-generated creative looks.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-business">Business</span>
+
+<h3>Same-Day Local Jingle Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Google shipped Lyria 4 with stem editing and remixing on Product Hunt today, the same week searches for "AI music generator" broke out roughly 5,200%. Source: <a href="https://producthunt.com/products/google-lyria-4" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A same-day fixed-price service producing a custom jingle or background track for a local business's ad or social clip using Lyria 4's stem editing, instead of a stock-music license.</p><p class="field"><strong>Why you</strong>Same trend-jack sprint format you've run all year, pointed at a brand-new generation capability with real same-day production proof instead of a licensed loop.</p><p class="field"><strong>First step</strong>Run one of your own ad scripts' mood/brief through Lyria 4 today and time how long a finished track actually takes.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Gleap 2 Support-Ticket-to-Patch Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Gleap 2 launched on Product Hunt today, with AI agents that convert support tickets directly into code fixes instead of just triage notes. Source: <a href="https://producthunt.com/products/gleap-2" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent wiring Gleap 2 into a client's support queue so routine bug reports arrive with a drafted patch attached before a human engineer even opens the ticket.</p><p class="field"><strong>Why you</strong>A clean, scoped agent build in your existing dev-tooling lane, buildable in days on top of a tool that shipped with zero competing adopters yet.</p><p class="field"><strong>First step</strong>Run one of your own or a client's recent bug reports through Gleap 2 today and check whether the drafted patch is usable as-is.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Open-Source Autonomous Driving Platform Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>comma.ai shipped OpenPilot 1.0 today, the first full (non-beta) release of its open-source self-driving software, pushing open autonomous-driving tech past the hobbyist stage. Source: <a href="https://blog.comma.ai/openpilot1.0/" rel="noopener">comma.ai</a></p><p class="field"><strong>The idea</strong>A funded venture building a hardware-plus-software autonomous-driving retrofit kit on top of OpenPilot 1.0, aimed at fleets and owner-operators priced out of OEM self-driving packages.</p><p class="field"><strong>Scale</strong>Needs liability insurance, hardware manufacturing, and regulatory navigation across states, a funded-team bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Critical Government Software Supply-Chain Defense Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A nation-state supply-chain attack breached US Cyber Command and halted all Defense Department software development this week, the clearest sign yet that government software supply chains are now a live, high-stakes target. Source: <a href="https://www.bleepingcomputer.com/news/security/hackers-reportedly-breach-us-cyber-command-target-pentagon/" rel="noopener">Bleeping Computer</a></p><p class="field"><strong>The idea</strong>An independent, agent-driven authority that continuously audits government and defense-contractor software supply chains for the exact compromise patterns this attack used, before the next one lands.</p><p class="field"><strong>Scale</strong>Needs security clearances, deep standing with defense agencies, and serious security-research capacity, an institution-level bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-16-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal Decision-Score Infrastructure Standard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Google's new Gemini Decision 2 returns raw probability scores directly instead of text a system then has to parse, a new output paradigm for automated decisioning that sidesteps a decade of fragile text-parsing glue code. Source: <a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/" rel="noopener">The Neuron</a></p><p class="field"><strong>The idea</strong>A category-defining interoperability standard letting any automated-decision system (loan approval, risk flagging, content moderation) consume a model's native probability scores directly, regardless of vendor, instead of every team writing its own text-parsing layer.</p><p class="field"><strong>Scale</strong>Needs simultaneous buy-in from competing model vendors to become a real standard rather than a wrapper, a standards-body-scale bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
