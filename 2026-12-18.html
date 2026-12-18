@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-18</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Friday, December 18, 2026</h1>
+<nav class="nav"><a href="./2026-12-17.html">&larr; Thu, Dec 17</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Keycloak Auth-Bypass Rush Patch Audit</h2>
+<p>A critical Keycloak vulnerability (CVE-2026-127227) lets an attacker bypass authentication and take over accounts outright, a direct hit on one of the most widely deployed open-source identity platforms in the SMB and mid-market world. It's the same rush-patch shape that has converted into billable work every time a severe, dated vulnerability has surfaced this year: Exchange, Nginx, IIS, Veeam, TeamCity. Today's pick because an auth-bypass bug carries the highest urgency a client can understand instantly, and the fix is a same-day, fixed-price audit.</p>
+</div>
+<article id="idea-2026-12-18-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-business">Business</span>
+
+<h3>Keycloak Auth-Bypass Rush Patch Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A critical Keycloak authentication bypass and account-takeover vulnerability (CVE-2026-127227) surfaced today, hitting one of the most widely deployed open-source identity platforms. Source: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227" rel="noopener">NVD</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking a client's Keycloak deployment against the vulnerable configuration, applying the patch, and handing back a signed proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam, TeamCity), this time on identity infrastructure where a bypass means every other security control behind it is also compromised.</p><p class="field"><strong>First step</strong>Check your own or one client's Keycloak version today against the CVE's vulnerable range.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-app">App</span>
+
+<h3>Connecticut CUTPA Tech Compliance Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Connecticut transformed its Unfair Trade Practices Act into a primary tech-enforcement vehicle with exclusive Attorney General authority this legislative session. Source: <a href="https://www.wiggin.com/publication/2026-legislative-session-cutpa-developments-advisory/" rel="noopener">Wiggin and Dana</a></p><p class="field"><strong>The idea</strong>A checklist app auditing a client's data and AI practices against CUTPA's new enforcement triggers and generating the compliance documentation an AG investigation would ask for first.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped repeatedly for state rules like NYDFS and California ADMT, this time on a brand-new enforcement mechanism with no established playbook yet.</p><p class="field"><strong>First step</strong>Pull CUTPA's actual amended text today and map its new enforcement triggers into a checklist schema.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Client Chatbot Jailbreak Resistance Auditor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Search interest in "AI jailbreak" is up roughly 5,700% this week, a signal the public is actively hunting for prompts that make AI chatbots say something off-brand or embarrassing. Source: <a href="https://explodingtopics.com/blog/trending-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A narrow agent that red-teams a client's own customer-facing chatbot with known jailbreak patterns and drafts the system-prompt hardening fix, before a customer posts the embarrassing screenshot first.</p><p class="field"><strong>Why you</strong>Distinct from your existing coding-agent guardrail skills since this targets the customer-facing surface instead of the dev pipeline, same security-audit muscle pointed at a fresh exposure.</p><p class="field"><strong>First step</strong>Run five known jailbreak prompts against one client's live chatbot today and see what breaks.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>DeepSeek V4.1 Flash Cheap-Task Offload Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>DeepSeek released V4.1 Flash on December 17, its latest cost-efficient open model pushing further on price-performance. Source: <a href="https://themodelgap.com/new-ai-models" rel="noopener">The Model Gap</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits which of a client's simple, high-volume AI calls currently run on an expensive frontier model and routes those specific tasks onto V4.1 Flash instead.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router discipline you already run and sell, applied to the newest cost-efficient release the day after it shipped.</p><p class="field"><strong>First step</strong>Run one of your own repetitive, low-complexity tasks through V4.1 Flash today and compare cost and quality against your current model.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Skydive vs Claude Computer-Use Fit-Check Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>OpenAI shipped Skydive this month, giving the ChatGPT Mac app its own desktop-automation capability, a direct challenger to Claude's computer-use and Claude for Chrome. Source: <a href="https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17" rel="noopener">goremy.ai</a></p><p class="field"><strong>The idea</strong>A skill benchmarking a client's existing desktop-automation setup against Skydive on cost, speed, and handoff friction for their actual repetitive task, extending your IDE and agent-platform fit-check pattern one layer further.</p><p class="field"><strong>Why you</strong>Same comparison logic as your IDE Agent Handoff Fit-Check and Claude Fable Fit-Check skills, now applied to the desktop-automation layer where Claude itself competes directly.</p><p class="field"><strong>First step</strong>Run one client's repetitive desktop task through both tools today and time the real difference.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-app">App</span>
+
+<h3>Self-Hosted Meeting-Capture Alternative</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Plaud Note, a subscription-based AI wearable recorder and transcription pendant, is spiking roughly 6,100% in search interest this week. Source: <a href="https://explodingtopics.com/product-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A small app pairing any phone or cheap recorder with a self-hosted transcription-and-summary pipeline, giving a client the same meeting-capture workflow with no recurring subscription.</p><p class="field"><strong>Why you</strong>A shippable-in-days app directly in your consultant and freelancer client base, competing on the exact subscription cost Plaud is charging for.</p><p class="field"><strong>First step</strong>Record one real meeting today and run it through your own transcription-and-summary pipeline to confirm quality holds against Plaud's output.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>GTA 6 Countdown Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>GTA 6 is the second-most searched term in the US this year as anticipation builds toward its release. Source: <a href="https://searchengineland.com/google-top-trending-searches-2026-503854" rel="noopener">Search Engine Land</a></p><p class="field"><strong>The idea</strong>A same-day content and promo sprint for gaming lounges, bars, and retailers riding the countdown hype with GTA6-themed events, menus, and social clips.</p><p class="field"><strong>Why you</strong>Your proven trend-jack sprint format, aimed at a hype cycle large and durable enough to run multiple client pitches against, not just a one-week product spike.</p><p class="field"><strong>First step</strong>Draft one sample GTA6-themed promo post today and pitch it to a local gaming lounge or bar this week.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>European Frontier-Model Sovereignty Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Mistral released its 5 Nano and Flash models today, the top story on Hacker News with 1,490 points, a fresh signal of real competitive momentum in efficient, Europe-based frontier AI. Source: <a href="https://mistral.ai/news/mistral-5/" rel="noopener">Mistral</a></p><p class="field"><strong>The idea</strong>A funded venture building sovereign AI infrastructure and enterprise tooling on top of Mistral's model family, positioned as the trusted non-US, non-Chinese frontier AI stack for European regulated industries.</p><p class="field"><strong>Scale</strong>Needs serious capital and direct enterprise/government relationships across the EU to compete with US and Chinese labs at the infrastructure layer, a venture-scale bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Anti-Enshittification Product Certification Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>"Everything Is Shit Now," an essay on product and platform decay (enshittification), resonated broadly across Hacker News today. Source: <a href="https://enshittification.peng.ly/" rel="noopener">enshittification.peng.ly</a></p><p class="field"><strong>The idea</strong>A category-defining certification standard and public registry verifying that a product's pricing, features, and user experience haven't quietly degraded since purchase, the opposite of a dark-pattern watchdog.</p><p class="field"><strong>Scale</strong>Needs continuous monitoring across thousands of products and the credibility to be trusted as a neutral arbiter, a standards-body-scale bet that would reshape how consumers evaluate subscription products industry-wide.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Autonomous ML-Research Engineering Lab</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Impulse Labs' agent topped OpenAI's MLE-bench today, the clearest signal yet that an AI system can now outperform human ML engineers on real research-engineering tasks. Source: <a href="https://www.impulselabs.ai/" rel="noopener">Impulse Labs</a></p><p class="field"><strong>The idea</strong>A funded lab running fleets of ML-engineer agents against novel research-engineering problems for paying clients, replacing the need to hire and manage a traditional ML team at all.</p><p class="field"><strong>Scale</strong>Needs frontier compute budget and deep ML research credibility to be trusted with real client problems at scale, a research-lab-scale bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>

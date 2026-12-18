@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-12-17</title>
+<title>Ideas 2026-12-18</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,130 +154,130 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Thursday, December 17, 2026</h1>
-<nav class="nav"><a href="./2026-12-16.html">&larr; Wed, Dec 16</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Friday, December 18, 2026</h1>
+<nav class="nav"><a href="./2026-12-17.html">&larr; Thu, Dec 17</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>Six-Year Kernel Patch Rush Audit</h2>
-<p>A privilege-escalation vulnerability affecting every Linux kernel since v4.20 just hit the oss-sec list: six-plus years of exposure across effectively every server a small client runs. That is the rare bug with zero ambiguity about urgency, and a same-day, fixed-price patch-and-verify sprint is the single fastest-to-sell, fastest-to-ship idea on today's list.</p>
+<h2>Keycloak Auth-Bypass Rush Patch Audit</h2>
+<p>A critical Keycloak vulnerability (CVE-2026-127227) lets an attacker bypass authentication and take over accounts outright, a direct hit on one of the most widely deployed open-source identity platforms in the SMB and mid-market world. It's the same rush-patch shape that has converted into billable work every time a severe, dated vulnerability has surfaced this year: Exchange, Nginx, IIS, Veeam, TeamCity. Today's pick because an auth-bypass bug carries the highest urgency a client can understand instantly, and the fix is a same-day, fixed-price audit.</p>
 </div>
-<article id="idea-2026-12-17-1" class="idea">
+<article id="idea-2026-12-18-1" class="idea">
 <div class="idea-head">
 <span class="num">01</span>
 <span class="badge type-business">Business</span>
 
-<h3>Six-Year Kernel Patch Rush Audit</h3>
+<h3>Keycloak Auth-Bypass Rush Patch Audit</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A privilege-escalation flaw affecting every Linux kernel from v4.20 onward was disclosed today. Source: <a href="https://seclists.org/oss-sec/2026/q4/1214" rel="noopener">oss-sec</a></p><p class="field"><strong>The idea</strong>Same-day, fixed-price audit checking a client's Linux fleet against the vulnerable kernel range, applying the patch or mitigation, and handing over a signed remediation note.</p><p class="field"><strong>Why you</strong>Pure Claude Code audit-and-patch work, the exact shape of the rush-sprint offers you've closed before; no new tooling needed.</p><p class="field"><strong>First step</strong>Write the kernel-version-range check script today and post it as a same-day offer in your usual outreach channels.</p>
+<p class="field"><strong>Trigger</strong>A critical Keycloak authentication bypass and account-takeover vulnerability (CVE-2026-127227) surfaced today, hitting one of the most widely deployed open-source identity platforms. Source: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227" rel="noopener">NVD</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking a client's Keycloak deployment against the vulnerable configuration, applying the patch, and handing back a signed proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam, TeamCity), this time on identity infrastructure where a bypass means every other security control behind it is also compromised.</p><p class="field"><strong>First step</strong>Check your own or one client's Keycloak version today against the CVE's vulnerable range.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-app">App</span>
+
+<h3>Connecticut CUTPA Tech Compliance Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Connecticut transformed its Unfair Trade Practices Act into a primary tech-enforcement vehicle with exclusive Attorney General authority this legislative session. Source: <a href="https://www.wiggin.com/publication/2026-legislative-session-cutpa-developments-advisory/" rel="noopener">Wiggin and Dana</a></p><p class="field"><strong>The idea</strong>A checklist app auditing a client's data and AI practices against CUTPA's new enforcement triggers and generating the compliance documentation an AG investigation would ask for first.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped repeatedly for state rules like NYDFS and California ADMT, this time on a brand-new enforcement mechanism with no established playbook yet.</p><p class="field"><strong>First step</strong>Pull CUTPA's actual amended text today and map its new enforcement triggers into a checklist schema.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-2" class="idea">
-<div class="idea-head">
-<span class="num">02</span>
-<span class="badge type-agent">Agent</span>
-
-<h3>Redis Exposure Self-Audit Agent</h3>
-</div>
-<p class="field"><strong>Trigger</strong>Redis confirmed a breach pulling 8.4 MB from 26 customer databases, traced to exposed development systems. Source: <a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" rel="noopener">Redis security blog</a></p><p class="field"><strong>The idea</strong>Narrow agent that scans a client's own Redis instances for the same root cause: unauthenticated dev/staging configs reachable from the open internet, and drafts the lockdown steps.</p><p class="field"><strong>Why you</strong>Config-audit agents are a lane you already build in days; this one rides a breach client owners will have actually heard about.</p><p class="field"><strong>First step</strong>Build the agent against your own dev Redis instance first to prove the detection logic before pitching it.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-17-3" class="idea">
+</article><article id="idea-2026-12-18-3" class="idea">
 <div class="idea-head">
 <span class="num">03</span>
 <span class="badge type-agent">Agent</span>
 
-<h3>Canada Privacy-Exodus Migration Agent</h3>
+<h3>Client Chatbot Jailbreak Resistance Auditor</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Canada's new Bill C-22 mandates ISP surveillance without a warrant, and Windscribe is leaving Canada over it. Source: <a href="https://windscribe.com/blog/windscribe-is-leaving-canada/" rel="noopener">Windscribe</a></p><p class="field"><strong>The idea</strong>Agent that reviews a Canadian small business's VPN and privacy-tool stack, flags anything exposed by the law or by a vendor's exit, and drafts the swap plan to a still-compliant alternative.</p><p class="field"><strong>Why you</strong>Same audit-agent shape as #2, aimed at a regulatory trigger with a hard deadline feel (vendors are already leaving, so clients can't wait).</p><p class="field"><strong>First step</strong>List which major privacy tools have announced a Canada exit this week and build the first detection rule around that list.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-17-4" class="idea">
-<div class="idea-head">
-<span class="num">04</span>
-<span class="badge type-app">App</span>
-
-<h3>AI Reputation-Risk Content Scanner</h3>
-</div>
-<p class="field"><strong>Trigger</strong>New survey data: 68% of small businesses now use AI, but nearly half fear it will damage their reputation. Source: <a href="https://www.thesmallbusinessexpo.com/blog/the-trust-gap-small-businesses-are-using-ai-more-but-still-dont-fully-trust-it/" rel="noopener">Small Business Expo</a></p><p class="field"><strong>The idea</strong>Small app that scans an SMB's AI-drafted customer-facing copy (social posts, emails, product descriptions) for the tells that make customers distrust AI content, and rewrites the worst offenders.</p><p class="field"><strong>Why you</strong>Sits exactly between your copywriting lane and your app-building lane; the trust gap is the exact objection you hear when pitching AI-assisted content work.</p><p class="field"><strong>First step</strong>Draft the first scoring rubric from five real client posts you already have on hand, then wire it into a one-page checker.</p>
+<p class="field"><strong>Trigger</strong>Search interest in "AI jailbreak" is up roughly 5,700% this week, a signal the public is actively hunting for prompts that make AI chatbots say something off-brand or embarrassing. Source: <a href="https://explodingtopics.com/blog/trending-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A narrow agent that red-teams a client's own customer-facing chatbot with known jailbreak patterns and drafts the system-prompt hardening fix, before a customer posts the embarrassing screenshot first.</p><p class="field"><strong>Why you</strong>Distinct from your existing coding-agent guardrail skills since this targets the customer-facing surface instead of the dev pipeline, same security-audit muscle pointed at a fresh exposure.</p><p class="field"><strong>First step</strong>Run five known jailbreak prompts against one client's live chatbot today and see what breaks.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-5" class="idea">
+</article><article id="idea-2026-12-18-4" class="idea">
 <div class="idea-head">
-<span class="num">05</span>
-<span class="badge type-business">Business</span>
-
-<h3>Micro-Business AI Jumpstart Sprint</h3>
-</div>
-<p class="field"><strong>Trigger</strong>New adoption data shows 1-4 employee micro-businesses sit at 23% AI adoption versus 67% for firms with 5+ employees. Source: <a href="https://www.bizstackhub.com/guides/small-business-ai-adoption-2026" rel="noopener">BizStackHub</a></p><p class="field"><strong>The idea</strong>A stripped-down, one-day fixed-price package that gets a solo owner or tiny team from zero to one working Claude-based workflow, priced low enough that the adoption gap itself is the pitch.</p><p class="field"><strong>Why you</strong>Direct extension of your existing SMB sprint playbook, just re-priced and re-scoped for the smallest, most underserved end of that market.</p><p class="field"><strong>First step</strong>Pick one workflow (intake, invoicing, or scheduling) and build the single reusable template you'll deploy for every micro-business client.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-17-6" class="idea">
-<div class="idea-head">
-<span class="num">06</span>
+<span class="num">04</span>
 <span class="badge type-skill">Skill</span>
 
-<h3>CUDA-to-AMD AMDA Cost-Cutter Retrofit</h3>
+<h3>DeepSeek V4.1 Flash Cheap-Task Offload Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A new open tool, AMDA, runs CUDA binaries on AMD GPUs without needing ROCm. Source: <a href="https://github.com/cleett/amda" rel="noopener">Show HN</a></p><p class="field"><strong>The idea</strong>Claude Code skill that benchmarks a client's CUDA-dependent workload against an AMD GPU running it through AMDA, and reports the real rental-cost savings if it migrates.</p><p class="field"><strong>Why you</strong>A narrow, testable migration skill in your existing bill-cutter-retrofit lane, aimed at any small AI shop renting GPU time.</p><p class="field"><strong>First step</strong>Run AMDA against one of your own small inference workloads today and record the before/after cost delta.</p>
+<p class="field"><strong>Trigger</strong>DeepSeek released V4.1 Flash on December 17, its latest cost-efficient open model pushing further on price-performance. Source: <a href="https://themodelgap.com/new-ai-models" rel="noopener">The Model Gap</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits which of a client's simple, high-volume AI calls currently run on an expensive frontier model and routes those specific tasks onto V4.1 Flash instead.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router discipline you already run and sell, applied to the newest cost-efficient release the day after it shipped.</p><p class="field"><strong>First step</strong>Run one of your own repetitive, low-complexity tasks through V4.1 Flash today and compare cost and quality against your current model.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-7" class="idea">
+</article><article id="idea-2026-12-18-5" class="idea">
 <div class="idea-head">
-<span class="num">07</span>
-<span class="badge type-agent">Agent</span>
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
 
-<h3>iOS Camera-Bypass Exposure Checker</h3>
+<h3>Skydive vs Claude Computer-Use Fit-Check Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A disclosed iOS flaw lets apps capture camera access even after a user taps "Don't Allow." Source: <a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" rel="noopener">CVE-2026-86990 writeup</a></p><p class="field"><strong>The idea</strong>Agent that checks a client's installed app list against known apps exploiting this pattern and drafts the removal/lockdown steps for their device fleet.</p><p class="field"><strong>Why you</strong>Same device-audit agent shape you've shipped before, this time for a vulnerability with obvious consumer-facing alarm value.</p><p class="field"><strong>First step</strong>Build the known-exploiting-app list from today's disclosure thread and turn it into the agent's first lookup table.</p>
+<p class="field"><strong>Trigger</strong>OpenAI shipped Skydive this month, giving the ChatGPT Mac app its own desktop-automation capability, a direct challenger to Claude's computer-use and Claude for Chrome. Source: <a href="https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17" rel="noopener">goremy.ai</a></p><p class="field"><strong>The idea</strong>A skill benchmarking a client's existing desktop-automation setup against Skydive on cost, speed, and handoff friction for their actual repetitive task, extending your IDE and agent-platform fit-check pattern one layer further.</p><p class="field"><strong>Why you</strong>Same comparison logic as your IDE Agent Handoff Fit-Check and Claude Fable Fit-Check skills, now applied to the desktop-automation layer where Claude itself competes directly.</p><p class="field"><strong>First step</strong>Run one client's repetitive desktop task through both tools today and time the real difference.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-8" class="idea swing">
+</article><article id="idea-2026-12-18-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-app">App</span>
+
+<h3>Self-Hosted Meeting-Capture Alternative</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Plaud Note, a subscription-based AI wearable recorder and transcription pendant, is spiking roughly 6,100% in search interest this week. Source: <a href="https://explodingtopics.com/product-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A small app pairing any phone or cheap recorder with a self-hosted transcription-and-summary pipeline, giving a client the same meeting-capture workflow with no recurring subscription.</p><p class="field"><strong>Why you</strong>A shippable-in-days app directly in your consultant and freelancer client base, competing on the exact subscription cost Plaud is charging for.</p><p class="field"><strong>First step</strong>Record one real meeting today and run it through your own transcription-and-summary pipeline to confirm quality holds against Plaud's output.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-business">Business</span>
+
+<h3>GTA 6 Countdown Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>GTA 6 is the second-most searched term in the US this year as anticipation builds toward its release. Source: <a href="https://searchengineland.com/google-top-trending-searches-2026-503854" rel="noopener">Search Engine Land</a></p><p class="field"><strong>The idea</strong>A same-day content and promo sprint for gaming lounges, bars, and retailers riding the countdown hype with GTA6-themed events, menus, and social clips.</p><p class="field"><strong>Why you</strong>Your proven trend-jack sprint format, aimed at a hype cycle large and durable enough to run multiple client pitches against, not just a one-week product spike.</p><p class="field"><strong>First step</strong>Draft one sample GTA6-themed promo post today and pitch it to a local gaming lounge or bar this week.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-18-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
 <span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Post-Piracy Scholarly Access Commons</h3>
+<h3>European Frontier-Model Sovereignty Venture</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Anna's Archive, the largest book-piracy platform, is shutting down under legal pressure. Source: <a href="https://annas-archive.gl/" rel="noopener">Anna's Archive</a></p><p class="field"><strong>The idea</strong>A funded, licensed nonprofit infrastructure giving researchers and students who relied on Anna's Archive a legal, affordable alternative to full-text access at scale.</p><p class="field"><strong>Scale</strong>Needs publisher-side licensing deals and serious capital; this is global knowledge-access infrastructure, not a weekend build.</p>
+<p class="field"><strong>Trigger</strong>Mistral released its 5 Nano and Flash models today, the top story on Hacker News with 1,490 points, a fresh signal of real competitive momentum in efficient, Europe-based frontier AI. Source: <a href="https://mistral.ai/news/mistral-5/" rel="noopener">Mistral</a></p><p class="field"><strong>The idea</strong>A funded venture building sovereign AI infrastructure and enterprise tooling on top of Mistral's model family, positioned as the trusted non-US, non-Chinese frontier AI stack for European regulated industries.</p><p class="field"><strong>Scale</strong>Needs serious capital and direct enterprise/government relationships across the EU to compete with US and Chinese labs at the infrastructure layer, a venture-scale bet, not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-9" class="idea swing">
+</article><article id="idea-2026-12-18-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
 <span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>AI Crash-Physics Insurance Underwriting Platform</h3>
+<h3>Anti-Enshittification Product Certification Authority</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A new physics foundation model predicts vehicle crash trajectories in seconds. Source: <a href="https://launcharchive.ai/categories/ai-frontier-tools/2026/december" rel="noopener">Launch Archive</a></p><p class="field"><strong>The idea</strong>A category-defining platform that prices real-time crash-liability risk for fleets and insurers directly off the model's trajectory predictions.</p><p class="field"><strong>Scale</strong>Requires insurance-industry partnerships, regulatory approval, and actuarial-grade validation well beyond a solo build.</p>
+<p class="field"><strong>Trigger</strong>"Everything Is Shit Now," an essay on product and platform decay (enshittification), resonated broadly across Hacker News today. Source: <a href="https://enshittification.peng.ly/" rel="noopener">enshittification.peng.ly</a></p><p class="field"><strong>The idea</strong>A category-defining certification standard and public registry verifying that a product's pricing, features, and user experience haven't quietly degraded since purchase, the opposite of a dark-pattern watchdog.</p><p class="field"><strong>Scale</strong>Needs continuous monitoring across thousands of products and the credibility to be trusted as a neutral arbiter, a standards-body-scale bet that would reshape how consumers evaluate subscription products industry-wide.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-17-10" class="idea swing">
+</article><article id="idea-2026-12-18-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
-<span class="badge type-business">Business</span>
+<span class="badge type-agent">Agent</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Universal Device Sovereignty Rights Foundation</h3>
+<h3>Autonomous ML-Research Engineering Lab</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The Own Your Phone movement for device control and jailbreaking rights is gaining real traction. Source: <a href="https://www.ownyourphone.org/" rel="noopener">Own Your Phone</a></p><p class="field"><strong>The idea</strong>A funded legal and tooling foundation enshrining a universal right to root and repair across every consumer hardware category, not just phones.</p><p class="field"><strong>Scale</strong>Legal/advocacy infrastructure spanning multiple industries and jurisdictions; a movement-scale undertaking, not a product.</p>
+<p class="field"><strong>Trigger</strong>Impulse Labs' agent topped OpenAI's MLE-bench today, the clearest signal yet that an AI system can now outperform human ML engineers on real research-engineering tasks. Source: <a href="https://www.impulselabs.ai/" rel="noopener">Impulse Labs</a></p><p class="field"><strong>The idea</strong>A funded lab running fleets of ML-engineer agents against novel research-engineering problems for paying clients, replacing the need to hire and manage a traditional ML team at all.</p><p class="field"><strong>Scale</strong>Needs frontier compute budget and deep ML research credibility to be trusted with real client problems at scale, a research-lab-scale bet, not a weekend build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
