@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-19</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Saturday, December 19, 2026</h1>
+<nav class="nav"><a href="./2026-12-18.html">&larr; Fri, Dec 18</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Node.js JSON.parse() RCE Rush Patch Audit</h2>
+<p>A critical remote-code-execution bug in Node.js's JSON.parse() (CVE-2026-143945) hits the runtime underneath nearly every JavaScript backend in production, the same rush-patch shape that has converted into billable work every time a severe, dated vulnerability has surfaced this year: Exchange, Nginx, IIS, Veeam, TeamCity. Today's pick because almost every client you or a contact has ever shipped runs Node somewhere, and the fix is a same-day, fixed-price audit.</p>
+</div>
+<article id="idea-2026-12-19-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-business">Business</span>
+
+<h3>Node.js JSON.parse() RCE Rush Patch Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Node.js disclosed CVE-2026-143945 today, a critical memory-corruption bug in JSON.parse() affecting Node.js 26 through 26.15.0 that enables remote code execution on unpatched servers. Source: <a href="https://cybersecuritynews.com/node-js-memory-corruption-vulnerability" rel="noopener">Cybersecurity News</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking a client's Node.js version against the vulnerable range, applying the patch, and handing back a signed proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam, TeamCity), this time on the runtime underneath nearly every JavaScript backend you or a client has shipped.</p><p class="field"><strong>First step</strong>Check your own and one client's Node.js version today against the CVE's vulnerable range.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Redis Package-Signing Supply-Chain Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Redis confirmed a breach today traced to a compromised package-signing key pulled from its GitHub, raising the risk of tampered Redis client packages reaching production. Source: <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" rel="noopener">Knoxcall</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that checks a client's installed Redis client/library versions and signature hashes against the compromised-key window and flags anything that needs a clean reinstall.</p><p class="field"><strong>Why you</strong>Distinct from your existing Redis dev-config exposure agent since this targets a supply-chain integrity breach instead of an exposed server, same audit muscle pointed at a fresh root cause.</p><p class="field"><strong>First step</strong>Pull your own project's Redis client version and signature today and check it against the compromised-key disclosure window.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>AI Agent Supply-Chain Injection Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A newly disclosed software supply-chain attack vector lets malicious code reach Fortune 500 companies through compromised AI agent tooling itself, not through documents or dependencies. Source: <a href="https://www.sovereigngrc.com/insights/daily/2026-12-18" rel="noopener">Sovereign GRC</a></p><p class="field"><strong>The idea</strong>A narrow agent that scans a client's installed AI-agent packages, plugins, and MCP servers for the specific tampering pattern this attack used, before one reaches a production workflow.</p><p class="field"><strong>Why you</strong>Distinct from your existing document-injection and dependency-malware scanners since this one targets the agent tooling layer itself, the newest attack surface nobody audits yet.</p><p class="field"><strong>First step</strong>List every AI-agent package, plugin, or MCP server one of your own projects currently installs and check each against today's disclosure.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Mid-Task Model-Switching Fit-Check Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Perplexity launched a coding agent today that switches AI models mid-task for efficiency, the first mainstream agent to make model-routing a built-in runtime behavior instead of a one-time choice. Source: <a href="https://www.producthunt.com/products/perplexity-ai" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A skill benchmarking a client's existing single-model coding agent against mid-task model-switching on a real task, measuring the cost and quality delta from routing sub-tasks to cheaper models automatically.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router discipline you already run and sell, now applied to the layer where routing happens inside a single agent run instead of between separate tool calls.</p><p class="field"><strong>First step</strong>Run one of your own multi-step coding tasks through Perplexity's new agent today and compare cost and quality against your current single-model setup.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-app">App</span>
+
+<h3>NY RAISE Act AI Enforcement Readiness Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>New York formally launched an AI enforcement unit under the RAISE Act today, signaling the state's first dedicated crackdown on AI liability and security practices. Source: <a href="https://actaicompliance.com/guides/ai-regulation-updates-december-2026/" rel="noopener">actaicompliance.com</a></p><p class="field"><strong>The idea</strong>A checklist app auditing a client's AI-tool stack and documentation against the RAISE Act's requirements and generating the specific paperwork the new unit would ask for first.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped repeatedly for state rules like NYDFS and Colorado SB, this time on a brand-new enforcement body with no established playbook yet.</p><p class="field"><strong>First step</strong>Pull the RAISE Act's actual enforcement criteria today and map them into a checklist schema.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Client Likeness Protection Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>HeyGen launched Identity Vault today, a tool protecting a person's likeness from unauthorized AI avatar creation, the first mainstream product treating likeness theft as a solvable problem instead of an unavoidable risk. Source: <a href="https://www.producthunt.com/products/heygen" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent that scans the web for AI-generated content using a client's face, voice, or brand likeness without consent and drafts the takedown request.</p><p class="field"><strong>Why you</strong>A fresh angle on your existing audit-agent shape, aimed at a liability every creator and local-business owner with a public face now has but has never checked for.</p><p class="field"><strong>First step</strong>Run a reverse-image and voice-sample search for your own or one client's likeness today and see what turns up.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-app">App</span>
+
+<h3>EU Platform Work Directive Gig Classification Compliance Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The EU's Platform Work Directive took effect December 2, creating a legal presumption of employment status and mandatory data-sharing requirements for gig-economy platforms. Source: <a href="https://commission.europa.eu/news-and-media/news/gig-economy-rights-platform-workers-reinforced-2026-12-02_en" rel="noopener">European Commission</a></p><p class="field"><strong>The idea</strong>A checklist app walking a gig-platform or staffing-adjacent SMB through the Directive's classification presumption and data-sharing obligations, generating the specific compliance documentation it's now missing.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped for EU AI Act and PPWR deadlines, this time on a labor-classification rule that could reclassify a client's entire contractor base overnight.</p><p class="field"><strong>First step</strong>Pull the Directive's actual classification criteria today and map them against one gig-platform contact's current contractor setup.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>ARM-Native AAA Game Translation Layer Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>GTA VI and Cyberpunk 2077 both hit playable frame rates on Linux running on Apple's M-series chips today, proof that AAA Windows titles can now run natively competitive on ARM without emulation penalties. Source: <a href="https://portwatch-vi.xyz/" rel="noopener">portwatch-vi.xyz</a></p><p class="field"><strong>The idea</strong>A funded venture building a polished, commercial-grade translation layer that lets any AAA Windows game run at native performance on ARM Macs and Linux handhelds, turning today's hobbyist breakthrough into a real distribution channel.</p><p class="field"><strong>Scale</strong>Needs deep graphics-driver engineering talent and licensing relationships with major publishers to be trusted at scale, a venture-scale bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Frontier AI Security-Breach Liability Insurance Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Rhode Island, Kentucky, New Mexico, and New Hampshire sued OpenAI, Google, Meta, Anthropic, and DeepSeek today over security and unauthorized-access concerns, the first coordinated multi-state legal action treating frontier AI security failures as a liability class of their own. Source: <a href="https://www.originbrief.app/en/reports/ai-regulation-policy/2026-12-01/monthly" rel="noopener">originbrief.app</a></p><p class="field"><strong>The idea</strong>An agent-driven underwriting authority that prices and insures frontier AI developers against exactly the security-breach and unauthorized-access liability this lawsuit just put a dollar figure on.</p><p class="field"><strong>Scale</strong>Needs real underwriting capital and standing legal credibility across multiple state jurisdictions at once, an institution-scale bet triggered by today's lawsuit, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Open-Source Package Signing Integrity Standard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Redis confirmed today that its GitHub breach traced back to a compromised package-signing key, the clearest sign yet that package-signing infrastructure itself, not just the packages it signs, is now a live attack surface across open source. Source: <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" rel="noopener">Knoxcall</a></p><p class="field"><strong>The idea</strong>A category-defining registry-wide attestation standard verifying that a package's signing key itself hasn't been compromised, closing the exact gap Redis's breach exposed.</p><p class="field"><strong>Scale</strong>Needs simultaneous buy-in from npm, PyPI, crates.io, and every major registry to become a real standard rather than one project's fix, a standards-body-scale bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>

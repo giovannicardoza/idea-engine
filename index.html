@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-12-18</title>
+<title>Ideas 2026-12-19</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,130 +154,130 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Friday, December 18, 2026</h1>
-<nav class="nav"><a href="./2026-12-17.html">&larr; Thu, Dec 17</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Saturday, December 19, 2026</h1>
+<nav class="nav"><a href="./2026-12-18.html">&larr; Fri, Dec 18</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>Keycloak Auth-Bypass Rush Patch Audit</h2>
-<p>A critical Keycloak vulnerability (CVE-2026-127227) lets an attacker bypass authentication and take over accounts outright, a direct hit on one of the most widely deployed open-source identity platforms in the SMB and mid-market world. It's the same rush-patch shape that has converted into billable work every time a severe, dated vulnerability has surfaced this year: Exchange, Nginx, IIS, Veeam, TeamCity. Today's pick because an auth-bypass bug carries the highest urgency a client can understand instantly, and the fix is a same-day, fixed-price audit.</p>
+<h2>Node.js JSON.parse() RCE Rush Patch Audit</h2>
+<p>A critical remote-code-execution bug in Node.js's JSON.parse() (CVE-2026-143945) hits the runtime underneath nearly every JavaScript backend in production, the same rush-patch shape that has converted into billable work every time a severe, dated vulnerability has surfaced this year: Exchange, Nginx, IIS, Veeam, TeamCity. Today's pick because almost every client you or a contact has ever shipped runs Node somewhere, and the fix is a same-day, fixed-price audit.</p>
 </div>
-<article id="idea-2026-12-18-1" class="idea">
+<article id="idea-2026-12-19-1" class="idea">
 <div class="idea-head">
 <span class="num">01</span>
 <span class="badge type-business">Business</span>
 
-<h3>Keycloak Auth-Bypass Rush Patch Audit</h3>
+<h3>Node.js JSON.parse() RCE Rush Patch Audit</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A critical Keycloak authentication bypass and account-takeover vulnerability (CVE-2026-127227) surfaced today, hitting one of the most widely deployed open-source identity platforms. Source: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227" rel="noopener">NVD</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking a client's Keycloak deployment against the vulnerable configuration, applying the patch, and handing back a signed proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam, TeamCity), this time on identity infrastructure where a bypass means every other security control behind it is also compromised.</p><p class="field"><strong>First step</strong>Check your own or one client's Keycloak version today against the CVE's vulnerable range.</p>
+<p class="field"><strong>Trigger</strong>Node.js disclosed CVE-2026-143945 today, a critical memory-corruption bug in JSON.parse() affecting Node.js 26 through 26.15.0 that enables remote code execution on unpatched servers. Source: <a href="https://cybersecuritynews.com/node-js-memory-corruption-vulnerability" rel="noopener">Cybersecurity News</a></p><p class="field"><strong>The idea</strong>Fixed-price same-day audit checking a client's Node.js version against the vulnerable range, applying the patch, and handing back a signed proof-of-fix memo.</p><p class="field"><strong>Why you</strong>Matches the exact rush-patch pattern that has converted all year (Exchange, Nginx, IIS, Veeam, TeamCity), this time on the runtime underneath nearly every JavaScript backend you or a client has shipped.</p><p class="field"><strong>First step</strong>Check your own and one client's Node.js version today against the CVE's vulnerable range.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-2" class="idea">
+</article><article id="idea-2026-12-19-2" class="idea">
 <div class="idea-head">
 <span class="num">02</span>
-<span class="badge type-app">App</span>
+<span class="badge type-skill">Skill</span>
 
-<h3>Connecticut CUTPA Tech Compliance Kit</h3>
+<h3>Redis Package-Signing Supply-Chain Scanner</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Connecticut transformed its Unfair Trade Practices Act into a primary tech-enforcement vehicle with exclusive Attorney General authority this legislative session. Source: <a href="https://www.wiggin.com/publication/2026-legislative-session-cutpa-developments-advisory/" rel="noopener">Wiggin and Dana</a></p><p class="field"><strong>The idea</strong>A checklist app auditing a client's data and AI practices against CUTPA's new enforcement triggers and generating the compliance documentation an AG investigation would ask for first.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped repeatedly for state rules like NYDFS and California ADMT, this time on a brand-new enforcement mechanism with no established playbook yet.</p><p class="field"><strong>First step</strong>Pull CUTPA's actual amended text today and map its new enforcement triggers into a checklist schema.</p>
+<p class="field"><strong>Trigger</strong>Redis confirmed a breach today traced to a compromised package-signing key pulled from its GitHub, raising the risk of tampered Redis client packages reaching production. Source: <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" rel="noopener">Knoxcall</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that checks a client's installed Redis client/library versions and signature hashes against the compromised-key window and flags anything that needs a clean reinstall.</p><p class="field"><strong>Why you</strong>Distinct from your existing Redis dev-config exposure agent since this targets a supply-chain integrity breach instead of an exposed server, same audit muscle pointed at a fresh root cause.</p><p class="field"><strong>First step</strong>Pull your own project's Redis client version and signature today and check it against the compromised-key disclosure window.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-3" class="idea">
+</article><article id="idea-2026-12-19-3" class="idea">
 <div class="idea-head">
 <span class="num">03</span>
 <span class="badge type-agent">Agent</span>
 
-<h3>Client Chatbot Jailbreak Resistance Auditor</h3>
+<h3>AI Agent Supply-Chain Injection Scanner</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Search interest in "AI jailbreak" is up roughly 5,700% this week, a signal the public is actively hunting for prompts that make AI chatbots say something off-brand or embarrassing. Source: <a href="https://explodingtopics.com/blog/trending-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A narrow agent that red-teams a client's own customer-facing chatbot with known jailbreak patterns and drafts the system-prompt hardening fix, before a customer posts the embarrassing screenshot first.</p><p class="field"><strong>Why you</strong>Distinct from your existing coding-agent guardrail skills since this targets the customer-facing surface instead of the dev pipeline, same security-audit muscle pointed at a fresh exposure.</p><p class="field"><strong>First step</strong>Run five known jailbreak prompts against one client's live chatbot today and see what breaks.</p>
+<p class="field"><strong>Trigger</strong>A newly disclosed software supply-chain attack vector lets malicious code reach Fortune 500 companies through compromised AI agent tooling itself, not through documents or dependencies. Source: <a href="https://www.sovereigngrc.com/insights/daily/2026-12-18" rel="noopener">Sovereign GRC</a></p><p class="field"><strong>The idea</strong>A narrow agent that scans a client's installed AI-agent packages, plugins, and MCP servers for the specific tampering pattern this attack used, before one reaches a production workflow.</p><p class="field"><strong>Why you</strong>Distinct from your existing document-injection and dependency-malware scanners since this one targets the agent tooling layer itself, the newest attack surface nobody audits yet.</p><p class="field"><strong>First step</strong>List every AI-agent package, plugin, or MCP server one of your own projects currently installs and check each against today's disclosure.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-4" class="idea">
+</article><article id="idea-2026-12-19-4" class="idea">
 <div class="idea-head">
 <span class="num">04</span>
 <span class="badge type-skill">Skill</span>
 
-<h3>DeepSeek V4.1 Flash Cheap-Task Offload Skill</h3>
+<h3>Mid-Task Model-Switching Fit-Check Skill</h3>
 </div>
-<p class="field"><strong>Trigger</strong>DeepSeek released V4.1 Flash on December 17, its latest cost-efficient open model pushing further on price-performance. Source: <a href="https://themodelgap.com/new-ai-models" rel="noopener">The Model Gap</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits which of a client's simple, high-volume AI calls currently run on an expensive frontier model and routes those specific tasks onto V4.1 Flash instead.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router discipline you already run and sell, applied to the newest cost-efficient release the day after it shipped.</p><p class="field"><strong>First step</strong>Run one of your own repetitive, low-complexity tasks through V4.1 Flash today and compare cost and quality against your current model.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-18-5" class="idea">
-<div class="idea-head">
-<span class="num">05</span>
-<span class="badge type-skill">Skill</span>
-
-<h3>Skydive vs Claude Computer-Use Fit-Check Skill</h3>
-</div>
-<p class="field"><strong>Trigger</strong>OpenAI shipped Skydive this month, giving the ChatGPT Mac app its own desktop-automation capability, a direct challenger to Claude's computer-use and Claude for Chrome. Source: <a href="https://goremy.ai/blog/articles/ai-news-this-week-2026-12-17" rel="noopener">goremy.ai</a></p><p class="field"><strong>The idea</strong>A skill benchmarking a client's existing desktop-automation setup against Skydive on cost, speed, and handoff friction for their actual repetitive task, extending your IDE and agent-platform fit-check pattern one layer further.</p><p class="field"><strong>Why you</strong>Same comparison logic as your IDE Agent Handoff Fit-Check and Claude Fable Fit-Check skills, now applied to the desktop-automation layer where Claude itself competes directly.</p><p class="field"><strong>First step</strong>Run one client's repetitive desktop task through both tools today and time the real difference.</p>
+<p class="field"><strong>Trigger</strong>Perplexity launched a coding agent today that switches AI models mid-task for efficiency, the first mainstream agent to make model-routing a built-in runtime behavior instead of a one-time choice. Source: <a href="https://www.producthunt.com/products/perplexity-ai" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A skill benchmarking a client's existing single-model coding agent against mid-task model-switching on a real task, measuring the cost and quality delta from routing sub-tasks to cheaper models automatically.</p><p class="field"><strong>Why you</strong>Direct extension of the model-router discipline you already run and sell, now applied to the layer where routing happens inside a single agent run instead of between separate tool calls.</p><p class="field"><strong>First step</strong>Run one of your own multi-step coding tasks through Perplexity's new agent today and compare cost and quality against your current single-model setup.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-6" class="idea">
+</article><article id="idea-2026-12-19-5" class="idea">
 <div class="idea-head">
-<span class="num">06</span>
+<span class="num">05</span>
 <span class="badge type-app">App</span>
 
-<h3>Self-Hosted Meeting-Capture Alternative</h3>
+<h3>NY RAISE Act AI Enforcement Readiness Kit</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Plaud Note, a subscription-based AI wearable recorder and transcription pendant, is spiking roughly 6,100% in search interest this week. Source: <a href="https://explodingtopics.com/product-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A small app pairing any phone or cheap recorder with a self-hosted transcription-and-summary pipeline, giving a client the same meeting-capture workflow with no recurring subscription.</p><p class="field"><strong>Why you</strong>A shippable-in-days app directly in your consultant and freelancer client base, competing on the exact subscription cost Plaud is charging for.</p><p class="field"><strong>First step</strong>Record one real meeting today and run it through your own transcription-and-summary pipeline to confirm quality holds against Plaud's output.</p>
+<p class="field"><strong>Trigger</strong>New York formally launched an AI enforcement unit under the RAISE Act today, signaling the state's first dedicated crackdown on AI liability and security practices. Source: <a href="https://actaicompliance.com/guides/ai-regulation-updates-december-2026/" rel="noopener">actaicompliance.com</a></p><p class="field"><strong>The idea</strong>A checklist app auditing a client's AI-tool stack and documentation against the RAISE Act's requirements and generating the specific paperwork the new unit would ask for first.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped repeatedly for state rules like NYDFS and Colorado SB, this time on a brand-new enforcement body with no established playbook yet.</p><p class="field"><strong>First step</strong>Pull the RAISE Act's actual enforcement criteria today and map them into a checklist schema.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-19-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Client Likeness Protection Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>HeyGen launched Identity Vault today, a tool protecting a person's likeness from unauthorized AI avatar creation, the first mainstream product treating likeness theft as a solvable problem instead of an unavoidable risk. Source: <a href="https://www.producthunt.com/products/heygen" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent that scans the web for AI-generated content using a client's face, voice, or brand likeness without consent and drafts the takedown request.</p><p class="field"><strong>Why you</strong>A fresh angle on your existing audit-agent shape, aimed at a liability every creator and local-business owner with a public face now has but has never checked for.</p><p class="field"><strong>First step</strong>Run a reverse-image and voice-sample search for your own or one client's likeness today and see what turns up.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-7" class="idea">
+</article><article id="idea-2026-12-19-7" class="idea">
 <div class="idea-head">
 <span class="num">07</span>
-<span class="badge type-business">Business</span>
+<span class="badge type-app">App</span>
 
-<h3>GTA 6 Countdown Trend-Jack Sprint</h3>
+<h3>EU Platform Work Directive Gig Classification Compliance Kit</h3>
 </div>
-<p class="field"><strong>Trigger</strong>GTA 6 is the second-most searched term in the US this year as anticipation builds toward its release. Source: <a href="https://searchengineland.com/google-top-trending-searches-2026-503854" rel="noopener">Search Engine Land</a></p><p class="field"><strong>The idea</strong>A same-day content and promo sprint for gaming lounges, bars, and retailers riding the countdown hype with GTA6-themed events, menus, and social clips.</p><p class="field"><strong>Why you</strong>Your proven trend-jack sprint format, aimed at a hype cycle large and durable enough to run multiple client pitches against, not just a one-week product spike.</p><p class="field"><strong>First step</strong>Draft one sample GTA6-themed promo post today and pitch it to a local gaming lounge or bar this week.</p>
+<p class="field"><strong>Trigger</strong>The EU's Platform Work Directive took effect December 2, creating a legal presumption of employment status and mandatory data-sharing requirements for gig-economy platforms. Source: <a href="https://commission.europa.eu/news-and-media/news/gig-economy-rights-platform-workers-reinforced-2026-12-02_en" rel="noopener">European Commission</a></p><p class="field"><strong>The idea</strong>A checklist app walking a gig-platform or staffing-adjacent SMB through the Directive's classification presumption and data-sharing obligations, generating the specific compliance documentation it's now missing.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern you've shipped for EU AI Act and PPWR deadlines, this time on a labor-classification rule that could reclassify a client's entire contractor base overnight.</p><p class="field"><strong>First step</strong>Pull the Directive's actual classification criteria today and map them against one gig-platform contact's current contractor setup.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-8" class="idea swing">
+</article><article id="idea-2026-12-19-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
 <span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>European Frontier-Model Sovereignty Venture</h3>
+<h3>ARM-Native AAA Game Translation Layer Venture</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Mistral released its 5 Nano and Flash models today, the top story on Hacker News with 1,490 points, a fresh signal of real competitive momentum in efficient, Europe-based frontier AI. Source: <a href="https://mistral.ai/news/mistral-5/" rel="noopener">Mistral</a></p><p class="field"><strong>The idea</strong>A funded venture building sovereign AI infrastructure and enterprise tooling on top of Mistral's model family, positioned as the trusted non-US, non-Chinese frontier AI stack for European regulated industries.</p><p class="field"><strong>Scale</strong>Needs serious capital and direct enterprise/government relationships across the EU to compete with US and Chinese labs at the infrastructure layer, a venture-scale bet, not a solo build.</p>
+<p class="field"><strong>Trigger</strong>GTA VI and Cyberpunk 2077 both hit playable frame rates on Linux running on Apple's M-series chips today, proof that AAA Windows titles can now run natively competitive on ARM without emulation penalties. Source: <a href="https://portwatch-vi.xyz/" rel="noopener">portwatch-vi.xyz</a></p><p class="field"><strong>The idea</strong>A funded venture building a polished, commercial-grade translation layer that lets any AAA Windows game run at native performance on ARM Macs and Linux handhelds, turning today's hobbyist breakthrough into a real distribution channel.</p><p class="field"><strong>Scale</strong>Needs deep graphics-driver engineering talent and licensing relationships with major publishers to be trusted at scale, a venture-scale bet, not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-9" class="idea swing">
+</article><article id="idea-2026-12-19-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
-<span class="badge type-app">App</span>
+<span class="badge type-agent">Agent</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Anti-Enshittification Product Certification Authority</h3>
+<h3>Frontier AI Security-Breach Liability Insurance Authority</h3>
 </div>
-<p class="field"><strong>Trigger</strong>"Everything Is Shit Now," an essay on product and platform decay (enshittification), resonated broadly across Hacker News today. Source: <a href="https://enshittification.peng.ly/" rel="noopener">enshittification.peng.ly</a></p><p class="field"><strong>The idea</strong>A category-defining certification standard and public registry verifying that a product's pricing, features, and user experience haven't quietly degraded since purchase, the opposite of a dark-pattern watchdog.</p><p class="field"><strong>Scale</strong>Needs continuous monitoring across thousands of products and the credibility to be trusted as a neutral arbiter, a standards-body-scale bet that would reshape how consumers evaluate subscription products industry-wide.</p>
+<p class="field"><strong>Trigger</strong>Rhode Island, Kentucky, New Mexico, and New Hampshire sued OpenAI, Google, Meta, Anthropic, and DeepSeek today over security and unauthorized-access concerns, the first coordinated multi-state legal action treating frontier AI security failures as a liability class of their own. Source: <a href="https://www.originbrief.app/en/reports/ai-regulation-policy/2026-12-01/monthly" rel="noopener">originbrief.app</a></p><p class="field"><strong>The idea</strong>An agent-driven underwriting authority that prices and insures frontier AI developers against exactly the security-breach and unauthorized-access liability this lawsuit just put a dollar figure on.</p><p class="field"><strong>Scale</strong>Needs real underwriting capital and standing legal credibility across multiple state jurisdictions at once, an institution-scale bet triggered by today's lawsuit, not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-18-10" class="idea swing">
+</article><article id="idea-2026-12-19-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
-<span class="badge type-agent">Agent</span>
+<span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Autonomous ML-Research Engineering Lab</h3>
+<h3>Open-Source Package Signing Integrity Standard</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Impulse Labs' agent topped OpenAI's MLE-bench today, the clearest signal yet that an AI system can now outperform human ML engineers on real research-engineering tasks. Source: <a href="https://www.impulselabs.ai/" rel="noopener">Impulse Labs</a></p><p class="field"><strong>The idea</strong>A funded lab running fleets of ML-engineer agents against novel research-engineering problems for paying clients, replacing the need to hire and manage a traditional ML team at all.</p><p class="field"><strong>Scale</strong>Needs frontier compute budget and deep ML research credibility to be trusted with real client problems at scale, a research-lab-scale bet, not a weekend build.</p>
+<p class="field"><strong>Trigger</strong>Redis confirmed today that its GitHub breach traced back to a compromised package-signing key, the clearest sign yet that package-signing infrastructure itself, not just the packages it signs, is now a live attack surface across open source. Source: <a href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" rel="noopener">Knoxcall</a></p><p class="field"><strong>The idea</strong>A category-defining registry-wide attestation standard verifying that a package's signing key itself hasn't been compromised, closing the exact gap Redis's breach exposed.</p><p class="field"><strong>Scale</strong>Needs simultaneous buy-in from npm, PyPI, crates.io, and every major registry to become a real standard rather than one project's fix, a standards-body-scale bet, not a weekend build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
