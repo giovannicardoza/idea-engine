@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-22</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Tuesday, December 22, 2026</h1>
+<nav class="nav"><a href="./2026-12-21.html">&larr; Mon, Dec 21</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>M365 Email-Auth Flaw Phishing Exposure Audit</h2>
+<p>A fixed-price audit checking whether a client's Microsoft 365 tenant was exposed during the open window on a newly disclosed email-authentication flaw, then hardening SPF, DKIM, and DMARC so the same exploit path closes for good. Over 50,000 phishing emails already exploited this flaw before Microsoft's December 6 fix, and it hits the exact platform most of your SMB clients already run their email through: your proven same-day rush-audit shape pointed at today's most urgent, most dated trigger.</p>
+</div>
+<article id="idea-2026-12-22-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Multi-Vendor AI Deprecation Calendar</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Three major model sunsets landed within three weeks of each other: OpenAI's GPT-5/o3 API shutdown (Dec 11), Claude Sonnet 4.5's retirement (Nov 30), and Google quietly auto-rerouting Gemini calls to different models at different price tiers (Dec 1). Source: <a href="https://bearly.ai/guides/ai-model-deprecations" rel="noopener">Bearly AI</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's codebase for hardcoded model IDs across OpenAI, Anthropic, and Google at once, flagging every one against a single cross-vendor sunset calendar instead of tracking each vendor separately.</p><p class="field"><strong>Why you</strong>Extends your existing single-vendor Claude Model Deprecation Watchdog skill into the cross-vendor version any client running a mixed-model stack actually needs.</p><p class="field"><strong>First step</strong>Pull today's three sunset dates into one lookup table and run it against a past client's codebase.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-app">App</span>
+
+<h3>TikTok Location-Data Disclosure Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>TikTok expanded its GPS and inferred-location data collection for social commerce and advertising, opening a fresh consumer-disclosure gap for any brand running TikTok Shop or ads. Source: <a href="https://rmwarnerlaw.com/blog/2026-ecommerce-platform-policy-updates/" rel="noopener">RM Warner Law</a></p><p class="field"><strong>The idea</strong>A checklist app that scans a client's TikTok Business/Shop setup for the new location-data touchpoints and generates the matching consumer-facing disclosure copy.</p><p class="field"><strong>Why you</strong>Same disclosure-generator shape as your other platform-policy kits, aimed at a change with no competing checklist product yet.</p><p class="field"><strong>First step</strong>Find TikTok's actual updated data policy today and map its new fields against one client account.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Chatbot Human-Escape-Hatch Trust Badge</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A Show HN audit of 500 US brand websites found most have gutted their human-support channels in favor of chatbot-first flows, a pattern strong enough to spark its own backlash. Source: <a href="https://github.com/inoion/Human-Reach-500" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that audits a client's support flow, adds a one-click human-escalation path, and issues a "Real Human Available" badge the client can display as a trust signal against bots-only competitors.</p><p class="field"><strong>Why you</strong>Turns a defensive chatbot-audit chore into an offensive marketing asset, a framing none of your existing compliance-kit work has used.</p><p class="field"><strong>First step</strong>Run the audit against your own site's support flow today and draft the badge copy.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Plug-in Balcony Solar Kit Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Plug-in balcony solar kits are trending hard as apartment dwellers without roof access look for a last-mile way into solar, per today's product-trend scan. Source: <a href="https://explodingtopics.com/product-exploding-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A same-day content and listing-copy sprint for small solar/electrical retailers, built around the renter-friendly angle the trend is riding.</p><p class="field"><strong>Why you</strong>Your proven trend-jack sprint shape, aimed at a fast-growing category with almost no seller content built around the renter use case specifically.</p><p class="field"><strong>First step</strong>Draft the renter-angle listing copy today against one real plug-in kit's spec sheet.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Resale Dupe-Listing Copy Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Vinted-style resale search volume and "dupe of" searches are breaking out together, as secondhand shoppers increasingly search by what an item resembles rather than its own name. Source: <a href="https://www.risingtrends.co/trends/retail-trends-2027" rel="noopener">Rising Trends</a></p><p class="field"><strong>The idea</strong>A narrow agent that takes a reseller's inventory photo and auto-drafts "dupe of X" style listing copy and tags built around the comparison shoppers are already searching for.</p><p class="field"><strong>Why you</strong>A tight, single-purpose agent shippable in days, riding a search-behavior shift fresh as of today's scan rather than a saturated evergreen niche.</p><p class="field"><strong>First step</strong>Feed five resale photos through a draft prompt today and check the tag quality.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>CommonTraces Redaction Advisor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>CommonTraces.org launched today asking builders to upload their agent logs to accelerate open-source LLM research, creating an obvious risk that client secrets ship along with them. Source: <a href="https://commontraces.org/" rel="noopener">CommonTraces</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scrubs a session log for client secrets, API keys, and PII before it gets contributed to CommonTraces or any similar open research commons, turning a privacy risk into a safe one-click contribution.</p><p class="field"><strong>Why you</strong>Protects your own client work the moment you'd want to contribute to something like this, and it's a sellable skill for every other solo Claude Code builder facing the same risk.</p><p class="field"><strong>First step</strong>Run today's own session logs through a draft redaction pass before this file ships.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Tiny LiDAR+SLAM Perception Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A tiny camera module launched today packing LiDAR and SLAM for drones and robots, exactly the compact, cloud-independent perception hardware the coming robotics wave needs by default. Source: <a href="https://mightycamera.com/pro" rel="noopener">Mighty Camera</a></p><p class="field"><strong>The idea</strong>A category-defining perception platform productizing ultra-compact LiDAR+SLAM as the default "eyes" for drones, delivery robots, and home robots, instead of every hardware team building its own sensor stack.</p><p class="field"><strong>Scale</strong>Needs real sensor manufacturing and a hardware sales motion to reach robotics OEMs at scale, but the entire robotics wave now underway needs exactly this component.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Critical-Sector Breach Contagion Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Today's security roundup logged three unrelated mega-breaches in one week, a cancer-diagnostics firm's 14.5 million records, an airline's payment processor, and a national postal service's 5 million-plus records, each through a third-party vendor. Source: <a href="https://www.duocircle.com/blog/cybersecurity-news-update-week-51-of-2026" rel="noopener">DuoCircle</a></p><p class="field"><strong>The idea</strong>A funded, agent-driven authority correlating vendor breaches across healthcare, aviation, and logistics in real time and automatically triggering the right liability and insurance notifications for every downstream business exposed.</p><p class="field"><strong>Scale</strong>Needs deep cross-industry data access and regulatory credibility most startups can't get quickly, but breach contagion at this scale is becoming routine enough to need standing infrastructure, not one-off response.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-22-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>AI Policy Lobbying Transparency Ledger</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A report today argued DeepSeek's pricing pressure is pushing Anthropic toward influencing government AI regulation in its own favor, the kind of claim that's nearly impossible to verify from the outside. Source: <a href="https://mutable.cc/blog/deepseek-is-crushing-anthropic/" rel="noopener">Mutable</a></p><p class="field"><strong>The idea</strong>A public, continuously updated ledger tracking which AI labs lobby for which specific regulations, cross-referenced against each lab's competitive position, so claims like today's can actually be checked against a record.</p><p class="field"><strong>Scale</strong>Needs serious investigative and legal resourcing plus the will to publish findings that make powerful labs uncomfortable, but the regulatory-capture question is only getting louder from here.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
