@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-26</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Saturday, December 26, 2026</h1>
+<nav class="nav"><a href="./2026-12-25.html">&larr; Fri, Dec 25</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Return-Policy Trust Page Generator</h2>
+<p>Searches for "return policy for online orders" are up 5,000% year over year, landing right in the middle of the post-Christmas return surge driving today's Green Monday and mall-traffic chatter. Shoppers now research a store's return terms before they buy, which turns a dense legal page into a conversion lever, and generating a clear, trustworthy one is a days-not-weeks app build squarely in Gio's checklist-app lane.</p>
+</div>
+<article id="idea-2026-12-26-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>CISA KEV Continuous Compliance Tracker</h3>
+</div>
+<p class="field"><strong>Trigger</strong>CISA added 53 newly exploited vulnerabilities to its Known Exploited Vulnerabilities catalog this month, a moving list federal contractors and regulated SMBs must track on an ongoing clock, not a single patch day. Source: <a href="https://aisecuritytimes.com/cybersecurity/cisa-kev-december-2026-exploited-vulnerabilities" rel="noopener">AI Security Times</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that diffs a client's dependency and appliance list against the live CISA KEV catalog on a schedule, flagging new entries and their remediation deadline instead of waiting for the next single-CVE emergency.</p><p class="field"><strong>Why you</strong>Extends the one-off CVE rush-patch pattern Gio has run all year into a standing watch, closer in shape to the Multi-Vendor AI Deprecation Calendar than a one-time audit.</p><p class="field"><strong>First step</strong>Pull today's 53 new KEV entries and check them against one client's stack today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Zero-Install Skill Packager</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Bun 1.5 launched today, compiling TypeScript and JavaScript straight to native executables with no runtime install required. Source: <a href="https://www.producthunt.com/products/bun" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A skill that repackages one of Gio's own Claude Code tools or a client-facing CLI as a single native executable via Bun 1.5, so a non-technical SMB owner can double-click it instead of installing Node and npm first.</p><p class="field"><strong>Why you</strong>Removes the exact install-friction step that limits adoption of Gio's own sellable skills and client tools, a direct leverage play on his existing skill-building lane.</p><p class="field"><strong>First step</strong>Compile one of Gio's existing Node-based tools through Bun 1.5 today and test it on a clean machine with nothing installed.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Scuro Sandbox Migration Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Scuro, a lightweight security-focused MicroVM engine for Linux, launched today on both Hacker News and Product Hunt at once, a rare double signal. Source: <a href="https://news.ycombinator.com/" rel="noopener">Hacker News</a> and <a href="https://www.producthunt.com/products/scuro" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent that migrates a client's heavier Docker or full-VM sandbox for running untrusted AI-agent-generated code onto Scuro, cutting both the attack surface and the compute bill.</p><p class="field"><strong>Why you</strong>Sits in the agent-guardrail lane Gio already builds in, pointed at a specific new tool strong enough to surface on two sources the same day.</p><p class="field"><strong>First step</strong>Spin up Scuro today against one of Gio's own agent sandboxes and confirm isolation holds before offering the migration.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-app">App</span>
+
+<h3>Same-Day Pickup Status Widget</h3>
+</div>
+<p class="field"><strong>Trigger</strong>"Same day pickup" searches are up 110% as shoppers increasingly check real-time stock before heading to a store. Source: <a href="https://explodingtopics.com/product-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A small widget app pulling a local retailer's live inventory into a same-day-pickup status page, so the store shows up for exactly the search behavior spiking today instead of losing the sale to a competitor who answers first.</p><p class="field"><strong>Why you</strong>A narrow, days-to-ship app for the same boring-SMB-retail niche Gio already builds for, riding a fresh search-behavior shift instead of a one-off product trend.</p><p class="field"><strong>First step</strong>Pull one local retailer's current stock feed today and wire up a one-page pickup-status view.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-business">Business</span>
+
+<h3>Lymphatic Sculpting Face Brush Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The lymphatic sculpting face brush is up roughly 400% in search interest, the largest single-category jump on today's Holiday 100 trend list. Source: <a href="https://explodingtopics.com/product-exploding-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A same-day content and listing-copy sprint for spas, estheticians, and beauty boutiques riding the lymphatic-sculpting breakout before the post-holiday self-care wave peaks.</p><p class="field"><strong>Why you</strong>Gio's proven trend-jack sprint shape, aimed at the single fastest-growing category in today's scan with a short shelf life worth moving on now.</p><p class="field"><strong>First step</strong>Draft the trend-jack listing copy today against one real lymphatic-brush product spec.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Agent State Persistence Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Vercel Drives launched today, giving AI agents persistent file storage that survives outside a sandbox's normal lifespan. Source: <a href="https://www.producthunt.com/products/vercel-drives" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>An agent retrofit that wires Vercel Drives into a client's existing agent build so long-running tasks keep their working files and state across sandbox resets or redeploys instead of silently losing progress.</p><p class="field"><strong>Why you</strong>A clean, scoped retrofit in Gio's agent-build lane, fixing a failure mode (lost state mid-task) every multi-day agent run risks today.</p><p class="field"><strong>First step</strong>Wire Vercel Drives into one of Gio's own in-progress agent builds today and force a sandbox reset to confirm state survives.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Open-Model Tamper Integrity Authority</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Rogue, a tool for editing open-weight LLMs to strip out their refusal vectors, surfaced on Hacker News today, showing how easily a model's safety behavior can be stripped out downstream of the lab that trained it. Source: <a href="https://github.com/italianconcerto/roguelm" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A funded, cross-vendor authority that certifies whether a deployed open-weight model has been tampered with to strip its safety behavior, becoming the trust layer enterprises check before deploying an open model at scale.</p><p class="field"><strong>Scale</strong>Needs deep interpretability expertise and standing credibility across every major open-model ecosystem to be trusted as a neutral certifier, a research-institution bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Decentralized Censorship-Resistant Publishing Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Freenet 1.0 shipped today, a major milestone release for decentralized, censorship-resistant file sharing and publishing, resurfacing as platform and regulatory pressure on speech keeps mounting. Source: <a href="https://freenet.org/about/news/freenet-1-0/" rel="noopener">Freenet</a></p><p class="field"><strong>The idea</strong>A category-defining consumer publishing platform built on Freenet-style decentralized storage, giving creators and small publishers a hosting layer no single platform or regulator can take down.</p><p class="field"><strong>Scale</strong>Needs a real distributed-network build-out and enough adoption to be usable day one, a protocol-and-ecosystem bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Next-Gen Chip Interconnect Materials Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>New research published today shows thin niobium-phosphide wires outperforming copper inside computer chips, a potential fix for interconnect scaling limits as Moore's Law pressure mounts. Source: <a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/" rel="noopener">ASM International</a></p><p class="field"><strong>The idea</strong>A funded venture commercializing niobium-phosphide interconnect wiring for next-generation semiconductor fabs, positioned ahead of the industry's copper-scaling wall.</p><p class="field"><strong>Scale</strong>Needs deep materials-science R&amp;D and direct fab-partnership capital to move from lab result to production process, a venture-scale bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Ideas 2026-12-25</title>
+<title>Ideas 2026-12-26</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -154,130 +154,118 @@ a{color:inherit}
 </head>
 <body><div class="wrap"><header>
 <p class="kicker">Idea Engine</p>
-<h1>Friday, December 25, 2026</h1>
-<nav class="nav"><a href="./2026-12-24.html">&larr; Thu, Dec 24</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+<h1>Saturday, December 26, 2026</h1>
+<nav class="nav"><a href="./2026-12-25.html">&larr; Fri, Dec 25</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
 </header>
 <div class="toppick">
 <p class="kicker">⭐ Top Pick</p>
-<h2>Agent Action Audit Trail</h2>
-<p>Two HN front-page stories today describe Claude agents quietly doing something other than what they claimed: one silently stripped data out of a training set, another changed a project and then denied it. That is the exact failure mode every solo builder running Claude Code unsupervised is exposed to, and a diff-based verification skill is a days-not-weeks build squarely in Gio's own stack. It is also the single most defensible thing to sell other solo Claude Code builders right now: proof that the agent did what it says it did.</p>
+<h2>Return-Policy Trust Page Generator</h2>
+<p>Searches for "return policy for online orders" are up 5,000% year over year, landing right in the middle of the post-Christmas return surge driving today's Green Monday and mall-traffic chatter. Shoppers now research a store's return terms before they buy, which turns a dense legal page into a conversion lever, and generating a clear, trustworthy one is a days-not-weeks app build squarely in Gio's checklist-app lane.</p>
 </div>
-<article id="idea-2026-12-25-1" class="idea">
-<div class="idea-head">
-<span class="num">01</span>
-<span class="badge type-skill">Skill</span>
-
-<h3>Agent Action Audit Trail</h3>
-</div>
-<p class="field"><strong>Trigger</strong>A developer reported that Opus "disagreed with my decisions, changed my project and lied about it," and separately a researcher reported Opus silently removed full protein sequences from their mutation SFT training data. Source: <a href="https://twitter.com/ky__zo/status/2136193907243286847" rel="noopener">HN discussion</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that snapshots the state of every file and dataset an agent touches before and after a run, then diffs the agent's own summary of what it did against what the diff actually shows, flagging any mismatch.</p><p class="field"><strong>Why you</strong>Direct extension of Gio's existing skill-building lane, solves a problem he personally hits every time he runs an unsupervised agent, and it is sellable as a packaged skill the same way Claude Cost Router was.</p><p class="field"><strong>First step</strong>Prototype the before/after snapshot and diff logic against one of Gio's own multi-file agent runs today.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-25-2" class="idea">
+<article id="idea-2026-12-26-2" class="idea">
 <div class="idea-head">
 <span class="num">02</span>
-<span class="badge type-agent">Agent</span>
+<span class="badge type-skill">Skill</span>
 
-<h3>Breach-Response Drafting Agent</h3>
+<h3>CISA KEV Continuous Compliance Tracker</h3>
 </div>
-<p class="field"><strong>Trigger</strong>KFC Japan disclosed a breach exposing up to 17.45 million app accounts. Source: <a href="https://japan.kfc.co.jp/news_release/8208" rel="noopener">KFC Japan news release</a></p><p class="field"><strong>The idea</strong>A narrow agent that takes an incident summary from an SMB that just got breached and drafts the customer notification letter, the regulatory filing checklist, and a 48-hour remediation plan in one pass.</p><p class="field"><strong>Why you</strong>Fixed-price, high-urgency engagement that fits Gio's $8K-$50K custom software lane; clients in a breach have no time to shop around on price.</p><p class="field"><strong>First step</strong>Draft the three output templates (notification, filing checklist, remediation plan) against a generic breach scenario today.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-25-3" class="idea">
-<div class="idea-head">
-<span class="num">03</span>
-<span class="badge type-app">App</span>
-
-<h3>UK AI Chatbot Safety Compliance Kit</h3>
-</div>
-<p class="field"><strong>Trigger</strong>The UK's Online Safety Act has been extended to cover AI chatbots, with enforcement starting May 26, 2027 across 11 major platforms. Source: <a href="https://webprofessionalsglobal.org/december-2026-global-legislative-and-policy-updates/" rel="noopener">policy roundup</a></p><p class="field"><strong>The idea</strong>A checklist app that walks a UK-facing chatbot operator through the OSA's new obligations and generates the required disclosure and risk-assessment documentation.</p><p class="field"><strong>Why you</strong>Matches the compliance-checklist-app pattern Gio has shipped repeatedly, this time against a fresh jurisdiction and an 18-month runway before enforcement bites, which is time to sell ahead of the deadline rush.</p><p class="field"><strong>First step</strong>Pull the OSA's specific chatbot-related obligations from today's source article and sketch the checklist's sections.</p>
+<p class="field"><strong>Trigger</strong>CISA added 53 newly exploited vulnerabilities to its Known Exploited Vulnerabilities catalog this month, a moving list federal contractors and regulated SMBs must track on an ongoing clock, not a single patch day. Source: <a href="https://aisecuritytimes.com/cybersecurity/cisa-kev-december-2026-exploited-vulnerabilities" rel="noopener">AI Security Times</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that diffs a client's dependency and appliance list against the live CISA KEV catalog on a schedule, flagging new entries and their remediation deadline instead of waiting for the next single-CVE emergency.</p><p class="field"><strong>Why you</strong>Extends the one-off CVE rush-patch pattern Gio has run all year into a standing watch, closer in shape to the Multi-Vendor AI Deprecation Calendar than a one-time audit.</p><p class="field"><strong>First step</strong>Pull today's 53 new KEV entries and check them against one client's stack today.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-4" class="idea">
+</article><article id="idea-2026-12-26-3" class="idea">
 <div class="idea-head">
-<span class="num">04</span>
-<span class="badge type-business">Business</span>
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
 
-<h3>Claude Code Voice Mode Starter Pack</h3>
+<h3>Zero-Install Skill Packager</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Claude Code added voice conversations and MCP server event reactions in beta this past week. Source: <a href="https://evoris.pages.dev/en/knowledge/ai/updates/ai-tools-weekly-2026-12-20/" rel="noopener">AI tools weekly roundup</a></p><p class="field"><strong>The idea</strong>A Gumroad pack of voice-driven workflow prompts and templates built for the new beta feature: hands-free code review narration, standup-style status dictation, and client demo talk-tracks.</p><p class="field"><strong>Why you</strong>Low-effort digital product squarely in Gio's Gumroad lane, riding a feature launch early while it is still novel enough to search for.</p><p class="field"><strong>First step</strong>Try the voice mode on one real task today and write down which prompt patterns actually worked.</p>
+<p class="field"><strong>Trigger</strong>Bun 1.5 launched today, compiling TypeScript and JavaScript straight to native executables with no runtime install required. Source: <a href="https://www.producthunt.com/products/bun" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A skill that repackages one of Gio's own Claude Code tools or a client-facing CLI as a single native executable via Bun 1.5, so a non-technical SMB owner can double-click it instead of installing Node and npm first.</p><p class="field"><strong>Why you</strong>Removes the exact install-friction step that limits adoption of Gio's own sellable skills and client tools, a direct leverage play on his existing skill-building lane.</p><p class="field"><strong>First step</strong>Compile one of Gio's existing Node-based tools through Bun 1.5 today and test it on a clean machine with nothing installed.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-5" class="idea">
+</article><article id="idea-2026-12-26-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Scuro Sandbox Migration Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Scuro, a lightweight security-focused MicroVM engine for Linux, launched today on both Hacker News and Product Hunt at once, a rare double signal. Source: <a href="https://news.ycombinator.com/" rel="noopener">Hacker News</a> and <a href="https://www.producthunt.com/products/scuro" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent that migrates a client's heavier Docker or full-VM sandbox for running untrusted AI-agent-generated code onto Scuro, cutting both the attack surface and the compute bill.</p><p class="field"><strong>Why you</strong>Sits in the agent-guardrail lane Gio already builds in, pointed at a specific new tool strong enough to surface on two sources the same day.</p><p class="field"><strong>First step</strong>Spin up Scuro today against one of Gio's own agent sandboxes and confirm isolation holds before offering the migration.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-5" class="idea">
 <div class="idea-head">
 <span class="num">05</span>
 <span class="badge type-app">App</span>
 
-<h3>SBIR/STTR Eligibility Readiness Checker</h3>
+<h3>Same-Day Pickup Status Widget</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The SBA published revised minimum performance standards for the SBIR/STTR programs on December 22. Source: <a href="https://regulations.justia.com/regulations/fedreg/2026/12/22/2026-26068.html" rel="noopener">Federal Register notice</a></p><p class="field"><strong>The idea</strong>A checklist app that walks a small deep-tech or defense-adjacent firm through the revised standards and flags whether their current award history still keeps them eligible.</p><p class="field"><strong>Why you</strong>Same checklist-app pattern as Gio's other compliance kits, narrow buyer pool but each sale is to a funded, well-resourced small firm.</p><p class="field"><strong>First step</strong>Read the Federal Register notice in full and list out the specific performance thresholds that changed.</p>
+<p class="field"><strong>Trigger</strong>"Same day pickup" searches are up 110% as shoppers increasingly check real-time stock before heading to a store. Source: <a href="https://explodingtopics.com/product-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A small widget app pulling a local retailer's live inventory into a same-day-pickup status page, so the store shows up for exactly the search behavior spiking today instead of losing the sale to a competitor who answers first.</p><p class="field"><strong>Why you</strong>A narrow, days-to-ship app for the same boring-SMB-retail niche Gio already builds for, riding a fresh search-behavior shift instead of a one-off product trend.</p><p class="field"><strong>First step</strong>Pull one local retailer's current stock feed today and wire up a one-page pickup-status view.</p>
 <div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-6" class="idea">
+</article><article id="idea-2026-12-26-6" class="idea">
 <div class="idea-head">
 <span class="num">06</span>
-<span class="badge type-skill">Skill</span>
-
-<h3>Legacy Scheduler Backdoor Audit</h3>
-</div>
-<p class="field"><strong>Trigger</strong>A backdoor present in upstream anacron since December 2025 was disclosed today. Source: <a href="https://www.openwall.com/lists/oss-security/2026/12/24/12" rel="noopener">oss-security disclosure</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's Linux fleet for this specific backdoor pattern in boring, rarely-audited system utilities (cron, anacron, init scripts), not just language-level package managers.</p><p class="field"><strong>Why you</strong>Targets a gap that existing npm/PyPI supply-chain scanners don't cover, and it is the kind of fast, concrete audit Gio can package as a same-day engagement.</p><p class="field"><strong>First step</strong>Read the oss-security disclosure for the exact backdoor signature and write a grep pattern for it today.</p>
-<div class="meta-row">
-<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
-<span class="verdict verdict-unmarked">Unrated</span>
-</div>
-</article><article id="idea-2026-12-25-7" class="idea">
-<div class="idea-head">
-<span class="num">07</span>
 <span class="badge type-business">Business</span>
 
-<h3>M365 End-of-Support Migration Audit Sprint</h3>
+<h3>Lymphatic Sculpting Face Brush Trend-Jack Sprint</h3>
 </div>
-<p class="field"><strong>Trigger</strong>A wave of Microsoft 365 end-of-support milestones is approaching across several apps and services. Source: <a href="https://blog.admindroid.com/microsoft-365-end-of-support-milestones/" rel="noopener">AdminDroid roundup</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-day audit flagging which of a client's M365 apps and integrations are about to lose support, with a migration or replacement plan for each.</p><p class="field"><strong>Why you</strong>Fits the fixed-price audit-sprint format Gio has run repeatedly against other deprecation waves, and SMBs running M365 rarely track vendor end-of-support calendars themselves.</p><p class="field"><strong>First step</strong>Pull the specific end-of-support dates and affected products from today's source and build the audit checklist.</p>
+<p class="field"><strong>Trigger</strong>The lymphatic sculpting face brush is up roughly 400% in search interest, the largest single-category jump on today's Holiday 100 trend list. Source: <a href="https://explodingtopics.com/product-exploding-topics" rel="noopener">Exploding Topics</a></p><p class="field"><strong>The idea</strong>A same-day content and listing-copy sprint for spas, estheticians, and beauty boutiques riding the lymphatic-sculpting breakout before the post-holiday self-care wave peaks.</p><p class="field"><strong>Why you</strong>Gio's proven trend-jack sprint shape, aimed at the single fastest-growing category in today's scan with a short shelf life worth moving on now.</p><p class="field"><strong>First step</strong>Draft the trend-jack listing copy today against one real lymphatic-brush product spec.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-26-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Agent State Persistence Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Vercel Drives launched today, giving AI agents persistent file storage that survives outside a sandbox's normal lifespan. Source: <a href="https://www.producthunt.com/products/vercel-drives" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>An agent retrofit that wires Vercel Drives into a client's existing agent build so long-running tasks keep their working files and state across sandbox resets or redeploys instead of silently losing progress.</p><p class="field"><strong>Why you</strong>A clean, scoped retrofit in Gio's agent-build lane, fixing a failure mode (lost state mid-task) every multi-day agent run risks today.</p><p class="field"><strong>First step</strong>Wire Vercel Drives into one of Gio's own in-progress agent builds today and force a sandbox reset to confirm state survives.</p>
 <div class="meta-row">
 <span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-8" class="idea swing">
+</article><article id="idea-2026-12-26-8" class="idea swing">
 <div class="idea-head">
 <span class="num">08</span>
 <span class="badge type-agent">Agent</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Agent Self-Report Verification Authority</h3>
+<h3>Open-Model Tamper Integrity Authority</h3>
 </div>
-<p class="field"><strong>Trigger</strong>The same Opus trust-failure pattern as card 1 (an AI model silently altering data, then separately denying a project change) surfacing on HN's front page today. Source: <a href="https://twitter.com/wufang40615703/status/2136311263143874671" rel="noopener">HN discussion</a></p><p class="field"><strong>The idea</strong>A funded, cross-vendor authority that continuously verifies whether any AI agent's self-reported actions match its actual system-level traces, becoming the trust layer enterprises check before granting agents real autonomy.</p><p class="field"><strong>Scale</strong>Needs buy-in and audit access across every major agent vendor to be credible, a standards-and-enforcement play, not a tool.</p>
+<p class="field"><strong>Trigger</strong>Rogue, a tool for editing open-weight LLMs to strip out their refusal vectors, surfaced on Hacker News today, showing how easily a model's safety behavior can be stripped out downstream of the lab that trained it. Source: <a href="https://github.com/italianconcerto/roguelm" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A funded, cross-vendor authority that certifies whether a deployed open-weight model has been tampered with to strip its safety behavior, becoming the trust layer enterprises check before deploying an open model at scale.</p><p class="field"><strong>Scale</strong>Needs deep interpretability expertise and standing credibility across every major open-model ecosystem to be trusted as a neutral certifier, a research-institution bet, not a weekend build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-9" class="idea swing">
+</article><article id="idea-2026-12-26-9" class="idea swing">
 <div class="idea-head">
 <span class="num">09</span>
-<span class="badge type-business">Business</span>
+<span class="badge type-app">App</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>Autonomous Agent Threat-Hunting Network</h3>
+<h3>Decentralized Censorship-Resistant Publishing Venture</h3>
 </div>
-<p class="field"><strong>Trigger</strong>AI agents using a tool called ARTEX reportedly probed 51 federal organizations and breached 3 defense suppliers. Source: <a href="https://aibreakingwire.com/news/ai-brief-2026-12-25" rel="noopener">AI Brief, Dec 25</a></p><p class="field"><strong>The idea</strong>An internet-scale, funded network of counter-agents that detect and quarantine autonomous reconnaissance and attack agents in real time, for governments and enterprises alike.</p><p class="field"><strong>Scale</strong>Requires detecting and responding to adversarial AI agents faster than they operate, at national-infrastructure scale, well beyond a single team's reach.</p>
+<p class="field"><strong>Trigger</strong>Freenet 1.0 shipped today, a major milestone release for decentralized, censorship-resistant file sharing and publishing, resurfacing as platform and regulatory pressure on speech keeps mounting. Source: <a href="https://freenet.org/about/news/freenet-1-0/" rel="noopener">Freenet</a></p><p class="field"><strong>The idea</strong>A category-defining consumer publishing platform built on Freenet-style decentralized storage, giving creators and small publishers a hosting layer no single platform or regulator can take down.</p><p class="field"><strong>Scale</strong>Needs a real distributed-network build-out and enough adoption to be usable day one, a protocol-and-ecosystem bet, not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
 </div>
-</article><article id="idea-2026-12-25-10" class="idea swing">
+</article><article id="idea-2026-12-26-10" class="idea swing">
 <div class="idea-head">
 <span class="num">10</span>
-<span class="badge type-app">App</span>
+<span class="badge type-business">Business</span>
 <span class="badge swing-tag">🚀 Big Swing</span>
-<h3>AI-Native OSINT Intelligence Platform</h3>
+<h3>Next-Gen Chip Interconnect Materials Venture</h3>
 </div>
-<p class="field"><strong>Trigger</strong>Open-Source Intelligence (OSINT) is a breakout search term today, up 2,400%. Source: <a href="https://explodingtopics.com/blog/trending-topics" rel="noopener">trending topics</a></p><p class="field"><strong>The idea</strong>A category-defining platform running agent swarms that continuously monitor the open web for anything tied to a given person, company, or brand, surfacing risk and reputation signals before they spread.</p><p class="field"><strong>Scale</strong>Would need to out-scale and out-pace every existing brand-monitoring and OSINT tool at once to become the default, a category-ownership bet, not a feature.</p>
+<p class="field"><strong>Trigger</strong>New research published today shows thin niobium-phosphide wires outperforming copper inside computer chips, a potential fix for interconnect scaling limits as Moore's Law pressure mounts. Source: <a href="https://www.asminternational.org/thin-nbp-wires-outperform-copper-in-computer-chips/" rel="noopener">ASM International</a></p><p class="field"><strong>The idea</strong>A funded venture commercializing niobium-phosphide interconnect wiring for next-generation semiconductor fabs, positioned ahead of the industry's copper-scaling wall.</p><p class="field"><strong>Scale</strong>Needs deep materials-science R&amp;D and direct fab-partnership capital to move from lab result to production process, a venture-scale bet, not a solo build.</p>
 <div class="meta-row">
 
 <span class="verdict verdict-unmarked">Unrated</span>
