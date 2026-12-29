@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-29</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Tuesday, December 29, 2026</h1>
+<nav class="nav"><a href="./2026-12-27.html">&larr; Sun, Dec 27</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>48-State AI Law Jan 1 Compliance Rush Kit</h2>
+<p>A new wave of 48 state AI laws takes effect January 1, 2027, just three days away, hitting nearly every SMB using AI in hiring, marketing, or customer-facing decisions across the country at once. It is the same dated, high-stakes compliance-audit shape that has converted into billable work all year (EU AI Act, California ADMT, NYDFS), this time at the broadest multi-state scale yet and with the shortest runway of any trigger on the board. Today's pick because most SMBs have no idea which of the 48 laws actually applies to them, and the window to find out closes in 72 hours.</p>
+</div>
+<article id="idea-2026-12-29-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Claude Code Skill-to-MCP-Server Packager</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Claude Code 2.1.353 shipped MCP server skills to general availability today, letting a packaged skill run as an installable MCP server reachable from any MCP-compatible client, not just Claude Code. Source: <a href="https://ai-tldr.dev/releases/archive/2026-12/" rel="noopener">ai-tldr.dev</a></p><p class="field"><strong>The idea</strong>A skill that repackages one of Gio's existing Claude Code skills as a standalone MCP server, widening its reach and sale potential to every other AI tool that speaks MCP instead of just Claude Code users.</p><p class="field"><strong>Why you</strong>Direct leverage on Gio's own skill-building and Gumroad lanes, same shape as Claude Cost Router, turning a day-old GA feature into a wider distribution channel for work he's already shipped.</p><p class="field"><strong>First step</strong>Pick one of Gio's own finished skills today and wire it through the new MCP server packaging to confirm it installs cleanly.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Ansible Galaxy Supply-Chain Exposure Scanner</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A critical supply-chain compromise hit the Ansible Galaxy registry today, exposing infrastructure-automation roles and collections pulled into production deployments. Source: <a href="https://lava.security/blog/ansible-galaxy-compromise" rel="noopener">lava.security</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that scans a client's Ansible playbooks and pulled roles/collections against the compromised-package list and flags which ones need a clean re-pull.</p><p class="field"><strong>Why you</strong>Same rush-audit shape that's converted repeatedly this year on npm, PyPI, and Redis supply-chain incidents, this time on an infrastructure-automation layer none of Gio's existing scanners cover yet.</p><p class="field"><strong>First step</strong>Pull today's list of compromised Ansible roles and check it against one of Gio's own or a client's playbook today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-app">App</span>
+
+<h3>QBI Deduction Optimizer Calculator</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A 2026 small-business law roundup out today flags expanded Qualified Business Income deduction rules alongside the SBA's new citizen-ownership requirement and new state privacy laws, a deduction most solo owners and small LLCs don't fully claim. Source: <a href="https://www.bbsi.com/business-owner-resources/new-laws-regulations-small-business-owners-2026" rel="noopener">bbsi.com</a></p><p class="field"><strong>The idea</strong>A calculator app that takes a small business owner's income and entity type and shows the exact QBI deduction they qualify for, plus what paperwork locks it in before filing season.</p><p class="field"><strong>Why you</strong>Same federal tax-calculator pattern Gio has shipped for Section 179 and 1099 thresholds, pointed at a deduction that puts real money back in a solo owner's pocket right as filing season approaches.</p><p class="field"><strong>First step</strong>Pull the current QBI deduction thresholds today and build the calculation logic against one real sample return.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-business">Business</span>
+
+<h3>Podcast Stem-Cleanup Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Facebook released Stem Fission today, an open model that splits a mixed audio track into isolated instrument and vocal stems. Source: <a href="https://github.com/facebookresearch/stem-fission" rel="noopener">github.com/facebookresearch/stem-fission</a></p><p class="field"><strong>The idea</strong>A same-day service that takes a podcaster's or small creator's messy mixed-down audio and separates music bed, sound effects, and voice so they can fix a bad mix or reuse the clean voice track elsewhere, built on Stem Fission instead of a paid stem-splitting subscription.</p><p class="field"><strong>Why you</strong>Fits Gio's same-day sprint pattern and creator-client base. Distinct from his existing Client Call Voice Cleanup skill, since that targets noise on recorded calls, not separating a finished mixed track into stems.</p><p class="field"><strong>First step</strong>Run one of Gio's own or a sample podcast episode through Stem Fission today and check stem quality before pitching it.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Scraper Honeypot Trap Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Trapman, a tool for building deceptive honeypot mazes that trap and study adversarial AI agents, surfaced today on GitHub. Source: <a href="https://github.com/colombo-77/trapman" rel="noopener">github.com/colombo-77/trapman</a></p><p class="field"><strong>The idea</strong>An agent that wires a Trapman-style decoy maze into a client's site or API so scraper bots and AI agents hitting it waste cycles in a fake content loop instead of pulling real data or hammering real endpoints.</p><p class="field"><strong>Why you</strong>A clean, scoped agent retrofit in Gio's security/guardrail lane, aimed at the web-scraping and content-theft surface rather than the network-intrusion surface his existing IoT honeypot work already covers.</p><p class="field"><strong>First step</strong>Stand up Trapman against one of Gio's own test endpoints today and confirm a scraping script actually gets trapped.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Diff-Aware Test Selection Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>An Ask HN thread on developer-tool wishlists for 2026 surfaced today, with LLM-assisted CI test selection named as one of the most-wanted and still-missing tools. Source: <a href="https://news.ycombinator.com/item?id=46345827" rel="noopener">news.ycombinator.com</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that reads a commit's diff and a client's test suite, then picks the minimal set of tests actually exercised by that change instead of running the full suite on every push.</p><p class="field"><strong>Why you</strong>Distinct from Gio's existing CI Flake-Fix skill, which separates real regressions from flaky breaks after the fact. This one cuts CI time and cost before the run even starts.</p><p class="field"><strong>First step</strong>Run the selection logic against one of Gio's own recent commits today and check it against which tests actually touched the changed code.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Public-Domain IP Revival Studio</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A preview of the works entering the public domain in 2027 published today, the latest wave of characters and stories losing copyright protection. Source: <a href="https://publicdomainreview.org/features/entering-the-public-domain/2027/" rel="noopener">publicdomainreview.org</a></p><p class="field"><strong>The idea</strong>A funded studio that mines each year's newly public-domain characters and works into fresh commercial film, game, and merchandise products the moment licensing restrictions lift.</p><p class="field"><strong>Scale</strong>Needs real production capital and creative talent to turn a public-domain character into something people actually want, a studio-scale bet repeated every January, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>GPU-Native Compiler Infrastructure Standard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>gpucc, a GPU-accelerated C compiler, surfaced on Hacker News today, pointing at compile times becoming a real bottleneck as agent-generated codebases grow. Source: <a href="https://github.com/kklemon/gpucc" rel="noopener">github.com/kklemon/gpucc</a></p><p class="field"><strong>The idea</strong>A category-defining compiler infrastructure standard making GPU-accelerated compilation the default across languages, not just one experimental C compiler, so massive agent-written codebases build in seconds instead of minutes.</p><p class="field"><strong>Scale</strong>Needs deep compiler-engineering talent and buy-in from major language toolchains to become the default, a standards-and-infrastructure bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-29-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Autonomous AI-Agent Deception Network</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The same Trapman honeypot-maze tool from card 6 surfaced today, built specifically to trap and study adversarial AI agents rather than ordinary scraper bots, a sign that agent-versus-agent deception is becoming its own security category. Source: <a href="https://github.com/colombo-77/trapman" rel="noopener">github.com/colombo-77/trapman</a></p><p class="field"><strong>The idea</strong>A funded, internet-scale deception network deploying Trapman-style honeypot mazes across thousands of sites specifically to trap, fingerprint, and share intelligence on malicious autonomous AI agents, the agent-era successor to Gio's existing IoT deception concept but aimed at software agents instead of network devices.</p><p class="field"><strong>Scale</strong>Needs continuous signature research and broad site-operator adoption to generate real network effects, an institution-scale bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
