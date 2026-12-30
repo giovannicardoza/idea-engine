@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-30</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Wednesday, December 30, 2026</h1>
+<nav class="nav"><a href="./2026-12-29.html">&larr; Tue, Dec 29</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>1099-NEC Threshold Jump Filing Kit</h2>
+<p>The IRS 1099-NEC reporting threshold jumps from $600 to $2,000 on January 1, 2027, changing which contractors every small business must report just as the new filing season opens. It is the same calculator-app shape that has converted repeatedly this year (Section 179, QBI), this time tied to a deadline two days out and a February 1 filing cutoff that leaves no time to figure this out by hand. Today's pick because it is the most immediately actionable, highest-certainty trigger on the board, with a clear dollar amount and a clear buyer.</p>
+</div>
+<article id="idea-2026-12-30-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-business">Business</span>
+
+<h3>glibc 26-Year Local Privilege Escalation Rush Audit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A newly documented glibc flaw lets a local user gain root with no password, a bug that sat undisclosed in the library for 26 years. Source: <a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="noopener">wakefield.co</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-day audit checking a client's Linux fleet for the vulnerable glibc version and patching it before exploit tooling spreads widely.</p><p class="field"><strong>Why you</strong>Matches the dated CVE rush-audit shape Gio has run repeatedly this year on the kernel, Redis, and Keycloak, this time on a foundational library almost every Linux box ships with.</p><p class="field"><strong>First step</strong>Check Gio's own and one client's glibc version against the disclosed vulnerable range today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Gemini Titanium Vulnerability-Scan Fit-Check Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Google released Gemini Titanium today, a model it says detects five times more vulnerabilities than its prior security-scanning tools. Source: <a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/" rel="noopener">blog.google</a></p><p class="field"><strong>The idea</strong>A Claude Code skill benchmarking a client's current security-scanning setup against Gemini Titanium on the same codebase, reporting the delta in vulnerabilities found before recommending a swap.</p><p class="field"><strong>Why you</strong>Extends Gio's existing fit-check pattern (IDE agent handoff, mid-task model switching) into the security-scanning layer, with a concrete, testable claim to verify.</p><p class="field"><strong>First step</strong>Run Gemini Titanium against one of Gio's own repos today and compare the findings to his current scanner's output.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Kanti TTS Local Voice Bill-Cutter Skill</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Kanti TTS, an open-source neural text-to-speech model that runs CPU-only in 254KB, surfaced on Hacker News today. Source: <a href="https://kantiai.com/" rel="noopener">kantiai.com</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that benchmarks a client's paid cloud text-to-speech API calls against a self-hosted Kanti TTS instance and migrates the ones that clear the quality bar.</p><p class="field"><strong>Why you</strong>Direct extension of Gio's bill-cutter retrofit lane (Neutrino-2, DeepSeek, Realtime1-Mini), aimed at a voice-API cost nobody has targeted yet, with a model small enough to run on a laptop.</p><p class="field"><strong>First step</strong>Run Kanti TTS against one of Gio's own existing voice-output use cases today and compare quality and cost to the current provider.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-app">App</span>
+
+<h3>Health Insurance Benchmark Cost Shock Calculator</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Average benchmark health plan costs for small businesses are set to rise roughly 13% in 2027, squeezing already-thin SMB margins right as open enrollment decisions get made. Source: <a href="https://www.paychex.com/articles/compliance/top-regulatory-issues" rel="noopener">paychex.com</a></p><p class="field"><strong>The idea</strong>A calculator app that takes a small business's current plan tier and employee count and shows the exact 2027 premium increase, plus the savings from stepping down a tier.</p><p class="field"><strong>Why you</strong>Same calculator-app pattern as Gio's Section 179 and QBI tools, pointed at a cost spike every owner with employees has to budget for in the next few weeks.</p><p class="field"><strong>First step</strong>Pull the actual 2027 benchmark-plan rate tables today and run the calculation against one real small-business census.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Bloodmotion Self-Hosted Video Render Bill-Cutter</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Bloodmotion, an open-source HTML-to-video converter that needs no browser dependency, launched on Product Hunt today. Source: <a href="https://producthunt.com/products/bloodmotion" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A skill swapping the paid video-rendering API behind Gio's existing video-sprint and launch-trailer work for a self-hosted Bloodmotion pipeline, cutting the per-render cost close to zero.</p><p class="field"><strong>Why you</strong>Direct leverage on Gio's own video-sprint lane (Launch Video Sprint, Video Editing Time-Drain Sprint), turning a free open-source tool into a margin improvement on work he already sells.</p><p class="field"><strong>First step</strong>Render one of Gio's own past client video templates through Bloodmotion today and compare output quality to the current pipeline.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>AI USB Hub Physical Task Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>AI USB Hub launched on Product Hunt today, letting an AI agent directly control physical USB-connected devices. Source: <a href="https://www.producthunt.com/products/ai-usb-hub" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A narrow agent wiring AI USB Hub into one repetitive physical task for a local SMB, such as driving a receipt printer, barcode scanner, or cash drawer from an order queue, with no custom hardware driver work.</p><p class="field"><strong>Why you</strong>Same narrow, single-purpose agent pattern as Gio's Meta Muse Computer-Use Task Runner, this time bridging software agents into point-of-sale hardware most SMBs already own.</p><p class="field"><strong>First step</strong>Wire AI USB Hub to one local test device today and confirm it can trigger a single action end to end.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Classical-Algorithm-First Computing Venture</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A widely discussed post today showed deterministic classical algorithms beating neural networks head to head on cost and accuracy for specific real-world problems. Source: <a href="https://trinkle23897.github.io/beating-neural-nets/" rel="noopener">trinkle23897.github.io</a></p><p class="field"><strong>The idea</strong>A funded venture that builds and sells classical-algorithm alternatives to displace neural-net-based tools wherever traditional code can be proven faster, cheaper, and more auditable, starting with the categories today's post exposed.</p><p class="field"><strong>Scale</strong>Needs deep algorithms-research talent and the credibility to convince enterprises to rip out working ML pipelines, a research-and-sales bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal AI-Physical Bridge Standard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>AI USB Hub's launch today, giving AI agents direct control of USB hardware, points at a missing standard for how any software agent talks to the physical world. Source: <a href="https://www.producthunt.com/products/ai-usb-hub" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A category-defining interoperability standard and reference implementation letting any AI agent control arbitrary USB and physical devices through one protocol, instead of every hardware integration being built bespoke.</p><p class="field"><strong>Scale</strong>Needs broad hardware-vendor adoption and safety-certification work to become the default layer, a standards-and-ecosystem bet, not a single product.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-30-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>National SMB Benefits Cost-Sharing Cooperative</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Average benchmark health plan costs for small businesses are projected to rise roughly 13% in 2027, the same spike behind card 5, hitting every small employer's budget at once. Source: <a href="https://www.paychex.com/articles/compliance/top-regulatory-issues" rel="noopener">paychex.com</a></p><p class="field"><strong>The idea</strong>A funded cooperative pooling small-business purchasing power nationally to negotiate group health-insurance rates no single SMB could get alone, countering the 2027 cost spike at scale.</p><p class="field"><strong>Scale</strong>Needs insurance-industry licensing, real negotiating leverage with carriers, and enough member businesses to matter, an institution-scale bet, not a solo build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
