@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2026-12-31</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Thursday, December 31, 2026</h1>
+<nav class="nav"><a href="./2026-12-30.html">&larr; Wed, Dec 30</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>401(k) Deadline Remediation Rush Kit</h2>
+<p>Today, December 31, is the hard federal deadline for 401(k) required minimum distributions and annual nondiscrimination testing, and benefits consultants are already reporting they are at capacity handling the last-minute crunch. That leaves a same-day gap for a fixed-price Claude Code audit that catches a missed deadline and drafts the IRS penalty-abatement request: a dated, high-certainty trigger with a buyer who has nowhere else to turn today.</p>
+</div>
+<article id="idea-2026-12-31-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-business">Business</span>
+
+<h3>401(k) Deadline Remediation Rush Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Today, December 31, 2026, is the federal deadline for 401(k) required minimum distributions and annual nondiscrimination testing, and benefits consultants are already reporting they are at capacity with the last-minute crunch. Source: <a href="https://wilsoncpa.net/news/401k-compliance-deadlines-2026-employers/" rel="noopener">wilsoncpa.net</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-day Claude Code audit that checks a small employer's 401(k) plan against today's RMD and testing requirements, flags any miss, and drafts the penalty-abatement request the IRS allows for a reasonable first-time error.</p><p class="field"><strong>Why you</strong>Matches the rush-audit shape that has converted all year on CVEs and compliance deadlines, this time on a benefits deadline with zero prior coverage in your pipeline and a buyer who cannot shop around today.</p><p class="field"><strong>First step</strong>Pull the IRS's actual penalty-abatement criteria today and draft the request template before the first client call.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-app">App</span>
+
+<h3>US CBP Importer-Verification Rush Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A new US Customs and Border Protection rule takes effect January 5, 2027, five days from today, requiring import brokers to meet new Importer of Record verification standards with almost no transition window. Source: <a href="https://sbecouncil.org/2026/11/21/new-customs-rule-takes-effect-january-5-small-businesses-face-tight-deadline-and-new-import-compliance-requirements/" rel="noopener">sbecouncil.org</a></p><p class="field"><strong>The idea</strong>A checklist app that takes a small importer or ecommerce seller's current broker paperwork and flags exactly which Importer of Record fields the new rule requires, generating the missing documentation before the five-day window closes.</p><p class="field"><strong>Why you</strong>Same dated compliance-checklist shape you've shipped for EU e-invoicing and PPWR deadlines, this time on a US customs rule almost no SMB import operation has heard of yet.</p><p class="field"><strong>First step</strong>Pull CBP's actual rule text today and map its new verification fields against one importer contact's current paperwork.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-business">Business</span>
+
+<h3>Strict Screen-Share Support Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Strict launched today, giving Mac users peer-to-peer screen sharing over Tailscale with no relay server in the middle. Source: <a href="https://strict.ai/blog/peer-to-peer-mac-screen-sharing" rel="noopener">strict.ai</a></p><p class="field"><strong>The idea</strong>A fixed-price, same-week setup package wiring a client's remote-support or client-demo workflow onto Strict instead of a paid screen-share subscription, cutting both the monthly bill and the relay-server privacy exposure.</p><p class="field"><strong>Why you</strong>Matches your Claude-for-X concierge setup pattern, now applied to a free, open peer-to-peer tool that shipped today with no competing adopters yet.</p><p class="field"><strong>First step</strong>Wire Strict into your own next client screen-share today and time setup before quoting the first client.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Unsloth Creative Studio Bill-Cutter Retrofit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Unsloth launched Creative Studio today, a local model generating images, video, and audio with no cloud dependency or per-call bill. Source: <a href="https://www.producthunt.com/products/unsloth" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A Claude Code skill benchmarking a client's paid image, video, or voice generation subscriptions against a self-hosted Unsloth Creative Studio instance, migrating whichever calls clear the quality bar.</p><p class="field"><strong>Why you</strong>Direct extension of your bill-cutter retrofit lane (Neutrino-2, Kanti TTS, Bloodmotion), this time covering three media types behind one local model instead of swapping a single API.</p><p class="field"><strong>First step</strong>Run one of your own repeat creative-gen prompts through Unsloth Creative Studio today and compare cost and quality against the client's current provider.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Notion Custom Blocks Client Tool Builder</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Notion shipped Custom Blocks today, letting anyone build a working tool inside a Notion workspace just by describing it in plain English. Source: <a href="https://www.producthunt.com/products/notion" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that turns a client's described intake form, project tracker, or approval flow into a working Notion Custom Block in one session, instead of a custom-coded internal tool.</p><p class="field"><strong>Why you</strong>A days-not-weeks build directly in your app-building lane, and most of your SMB clients already live in Notion, so there is no new platform to sell them on.</p><p class="field"><strong>First step</strong>Rebuild one of your own past client intake forms as a Notion Custom Block today and time how long it actually takes.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Picgrep Client Asset-Search Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Picgrep launched today on Hacker News, bringing ripgrep-style natural-language search with OCR and CLIP to local photo libraries. Source: <a href="https://github.com/sunmodza/picgrep" rel="noopener">GitHub</a></p><p class="field"><strong>The idea</strong>A narrow agent wiring Picgrep into a client's product photo, logo, or marketing-asset library so a plain-English query, like the logo with the blue background from last spring, finds the file instead of a manual folder hunt.</p><p class="field"><strong>Why you</strong>A tight, single-purpose agent shippable in days, aimed at the exact disorganized-asset-folder problem every marketing and ecommerce client already has.</p><p class="field"><strong>First step</strong>Point Picgrep at your own client-asset folder today and run five real search queries to confirm it finds the right files.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>blood-dav Self-Hosted File-Sync Bill-Cutter</h3>
+</div>
+<p class="field"><strong>Trigger</strong>blood-dav launched today, a full WebDAV file-sync server packed into a single binary with no infrastructure setup. Source: <a href="https://www.producthunt.com/products/blood-dav" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A Claude Code skill migrating a client's paid Dropbox or Box seats onto a self-hosted blood-dav instance for the files that do not need cloud collaboration features, cutting the monthly seat bill close to zero.</p><p class="field"><strong>Why you</strong>Same bill-cutter retrofit shape as your Postgres and ngrok migrations, aimed at a file-sync bill nearly every client pays but rarely questions.</p><p class="field"><strong>First step</strong>Stand up blood-dav against your own low-stakes file set today and confirm sync holds across two devices.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Autonomous Vulnerability Remediation Swarm</h3>
+</div>
+<p class="field"><strong>Trigger</strong>0security launched today, open-source AI agents that autonomously find and fix security vulnerabilities instead of just flagging them for a human to patch. Source: <a href="https://www.producthunt.com/products/0security" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A funded, internet-scale network of these autonomous patching agents running continuously across enterprise codebases, closing the gap between a vulnerability's disclosure and its fix from weeks to minutes.</p><p class="field"><strong>Scale</strong>Needs deep trust and write-access into client production systems at a scale no single team can sell into quickly, a platform-and-trust bet, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Universal Creative-Model Orchestration Standard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Qwen Image 3.5, Midjourney V9, and Google Gemini Helium all shipped within the same month, fragmenting image and video generation across incompatible vendors just as Unsloth made local generation viable too. Source: <a href="https://rohitai.com/blog/best-ai-models-2026-openai-anthropic-google-xdeepseek" rel="noopener">rohitai.com</a></p><p class="field"><strong>The idea</strong>A category-defining routing standard that picks the cheapest model, cloud or local, that clears a given creative-generation task's quality bar: the image-and-video equivalent of a universal text-model router.</p><p class="field"><strong>Scale</strong>Needs simultaneous API access and benchmark credibility across every major creative-model vendor to be trusted as neutral, a standards-and-infrastructure bet, not a single product.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2026-12-31-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Volumetric Commerce Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Meta shipped ActionMeshV2 today, converting any ordinary video into a moving 3D model, a capability spatial-computing commerce has been missing. Source: <a href="https://www.producthunt.com/products/meta" rel="noopener">Product Hunt</a></p><p class="field"><strong>The idea</strong>A funded platform turning any retailer's existing product video into a browsable, interactive 3D model for AR shopping and spatial-computing storefronts, at a scale no single retailer could build for itself.</p><p class="field"><strong>Scale</strong>Needs real retailer distribution deals and spatial-computing hardware adoption to matter, a venture-scale bet riding a capability that shipped today, not a weekend build.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
