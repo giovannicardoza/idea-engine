@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ideas 2027-01-01</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#fbf9f6; --panel:#ffffff; --ink:#1a1610; --muted:#7a7266;
+  --line:#e9e3d9; --hair:rgba(0,0,0,.05);
+  --gold:#b8860b; --gold-bg:#fdf6e3; --gold-line:#e8d9a8;
+  --skill:#3b82f6; --agent:#a855f7; --app:#10b981; --business:#f97316;
+  --build:#15803d; --build-bg:#eafaf0;
+  --maybe:#b45309; --maybe-bg:#fdf3e2;
+  --no:#9f2d2d; --no-bg:#fbebeb;
+  --unmarked:#8f8878; --unmarked-bg:#f2efe8;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#14120e; --panel:#1c1914; --ink:#f0ece2; --muted:#a39a89;
+    --line:#332e24; --hair:rgba(255,255,255,.06);
+    --gold:#e2b53c; --gold-bg:#2a230f; --gold-line:#4a3c1a;
+    --skill:#60a5fa; --agent:#c084fc; --app:#34d399; --business:#fb923c;
+    --build:#4ade80; --build-bg:#132a1c;
+    --maybe:#facc15; --maybe-bg:#2b230f;
+    --no:#f87171; --no-bg:#2b1414;
+    --unmarked:#8f8878; --unmarked-bg:#241f17;
+  }
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding:0 20px 72px;
+}
+.wrap{max-width:720px;margin:0 auto}
+.wrap.wide{max-width:1040px}
+header{padding:40px 0 28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.kicker{
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin:0 0 10px
+}
+h1{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:650}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.nav a{
+  font-size:13px;text-decoration:none;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px;
+  background:var(--panel);transition:color .15s,border-color .15s
+}
+.nav a:hover{color:var(--ink);border-color:var(--muted)}
+
+.toppick{
+  background:linear-gradient(180deg,var(--gold-bg),var(--panel) 65%);
+  border:1px solid var(--gold-line);border-radius:16px;
+  padding:24px 26px;margin-bottom:28px;position:relative
+}
+.toppick .kicker{color:var(--gold);display:flex;align-items:center;gap:6px}
+.toppick h2{margin:0 0 10px;font-size:21px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+.toppick p{margin:0;color:var(--ink);font-size:15px;line-height:1.6}
+
+.idea{
+  background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;margin-bottom:14px
+}
+.idea.swing{
+  border-style:dashed;border-color:var(--gold-line);
+  background:linear-gradient(180deg,var(--gold-bg) 0%,var(--panel) 40%)
+}
+.idea-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.num{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.badge{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:3px 10px;line-height:1.5;white-space:nowrap
+}
+.badge.type-skill{color:var(--skill);background:color-mix(in srgb, var(--skill) 14%, transparent)}
+.badge.type-agent{color:var(--agent);background:color-mix(in srgb, var(--agent) 14%, transparent)}
+.badge.type-app{color:var(--app);background:color-mix(in srgb, var(--app) 14%, transparent)}
+.badge.type-business{color:var(--business);background:color-mix(in srgb, var(--business) 14%, transparent)}
+.badge.swing-tag{color:var(--gold);background:color-mix(in srgb, var(--gold) 16%, transparent)}
+.idea h3{margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;flex:1 0 100%}
+.idea .field{margin:0 0 9px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.idea .field:last-of-type{margin-bottom:0}
+.idea .field strong{
+  display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:3px
+}
+.meta-row{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--hair)}
+.meter{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.dots{display:inline-flex;gap:3px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--hair)}
+.dot.on{background:var(--ink)}
+.verdict{
+  font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  border-radius:999px;padding:4px 12px;margin-left:auto
+}
+.verdict-build{color:var(--build);background:var(--build-bg)}
+.verdict-maybe{color:var(--maybe);background:var(--maybe-bg)}
+.verdict-no{color:var(--no);background:var(--no-bg)}
+.verdict-unmarked{color:var(--unmarked);background:var(--unmarked-bg)}
+
+.scroll-hint{display:none;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.table-scroll{overflow-x:auto;border-radius:14px;border:1px solid var(--line);position:relative}
+.na{color:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel)}
+thead th{
+  position:sticky;top:0;background:var(--panel);text-align:left;
+  padding:12px 14px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;
+  white-space:nowrap;user-select:none
+}
+thead th:hover{color:var(--ink)}
+thead th::after{content:"";display:inline-block;width:9px}
+thead th[aria-sort="ascending"]::after{content:"▲";font-size:9px;margin-left:2px}
+thead th[aria-sort="descending"]::after{content:"▼";font-size:9px;margin-left:2px}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:middle;white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--hair)}
+td.name{white-space:normal;min-width:220px}
+td.name a{color:var(--ink);text-decoration:none;font-weight:600}
+td.name a:hover{text-decoration:underline}
+td.num-cell{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+footer{
+  margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12.5px
+}
+.archive{list-style:none;padding:0;margin:0}
+.archive li{border-top:1px solid var(--line)}
+.archive li:first-child{border-top:0}
+.archive a{
+  display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+  padding:15px 4px;text-decoration:none;color:var(--ink)
+}
+.archive a:hover{color:var(--muted)}
+.archive .when{color:var(--muted);font-size:13px;white-space:nowrap}
+code{
+  font:13px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  background:var(--hair);border-radius:4px;padding:1px 5px
+}
+a{color:inherit}
+@media(max-width:520px){
+  body{padding:0 14px 56px}
+  header{padding:28px 0 22px;margin-bottom:24px}
+  h1{font-size:24px}
+  .toppick,.idea{padding:18px 18px;border-radius:12px}
+  .verdict{margin-left:0}
+  .meta-row{gap:12px}
+  .scroll-hint{display:block}
+  thead th,tbody td{padding:9px 10px;font-size:12.5px}
+}
+</style>
+</head>
+<body><div class="wrap"><header>
+<p class="kicker">Idea Engine</p>
+<h1>Friday, January 1, 2027</h1>
+<nav class="nav"><a href="./2026-12-31.html">&larr; Thu, Dec 31</a><a href="./archive.html">All days</a><a href="./all-ideas.html">All ideas</a></nav>
+</header>
+<div class="toppick">
+<p class="kicker">⭐ Top Pick</p>
+<h2>Contractor Reclassification Risk Agent</h2>
+<p>The Department of Labor's new independent-contractor test goes live January 22, 2027, and it quietly changes who legally counts as a contractor for every SMB with 1099 workers. An agent that runs the new test against a client's actual contractor roster and prices the back-pay exposure in dollars is the kind of audit you can pitch, build, and close inside one month, on a ticking deadline that does the selling for you.</p>
+</div>
+<article id="idea-2027-01-01-1" class="idea">
+<div class="idea-head">
+<span class="num">01</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>Contractor Reclassification Risk Agent</h3>
+</div>
+<p class="field"><strong>Trigger</strong>The Department of Labor's new independent-contractor classification rule takes effect January 22, 2027, changing the economic-reality test SMBs use to decide who counts as a true contractor. Source: <a href="https://www.fisherphillips.com/en/insights/insights/employer-cheat-sheet-for-workplace-laws-taking-effect-january-1-2027" rel="noopener">Fisher Phillips employer cheat sheet</a></p><p class="field"><strong>The idea</strong>An agent that runs each of a client's 1099 contractors through the new DOL test, flags which ones would likely flip to employee status, and estimates the back-pay/payroll-tax exposure in dollars.</p><p class="field"><strong>Why you</strong>This is the exact audit-and-dollar-figure shape of compliance sprints you've already closed. The hard deadline gives you a natural same-month pitch window.</p><p class="field"><strong>First step</strong>Pull the DOL's six-factor test into a scoring rubric today and run it against one of your own contractor relationships as a proof case.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-2" class="idea">
+<div class="idea-head">
+<span class="num">02</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>WA Fair Chance Disclosure Kit</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Washington's expanded Fair Chance Act now covers employers with fewer than 15 workers as of January 1, 2027, requiring new job-application and background-check disclosure language. Source: <a href="https://www.fisherphillips.com/en/insights/insights/employer-cheat-sheet-for-workplace-laws-taking-effect-january-1-2027" rel="noopener">Fisher Phillips employer cheat sheet</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that reads a small WA employer's job posting and hiring-process docs, then drafts the compliant disclosure language the newly-covered employer size bracket now needs.</p><p class="field"><strong>Why you</strong>Narrow, one-state, one-law scope: exactly the kind of fast-to-ship compliance skill you can price as a flat add-on to any hiring-process engagement.</p><p class="field"><strong>First step</strong>Draft the required disclosure template from the statute text today, before pitching it to any WA-based micro-employer client.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-3" class="idea">
+<div class="idea-head">
+<span class="num">03</span>
+<span class="badge type-agent">Agent</span>
+
+<h3>AB 2713 Content-Origin Gap Auditor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>California's AB 2713 now requires large online platforms to disclose content origin starting January 1, 2027, a labeling obligation that sits on the platform operator, not the poster. Source: <a href="https://www.bressler.com/news-ai-compliance-on-january-1-2027-what-startups-and-growing-companies-should-review-now" rel="noopener">Bressler AI compliance brief</a></p><p class="field"><strong>The idea</strong>An agent that inspects a client platform's upload and publishing pipeline for content that should carry an AI-origin tag but doesn't, then hands over the specific code paths to fix instead of just generating disclosure copy.</p><p class="field"><strong>Why you</strong>Fewer clients than a checklist app, but each one is a platform operator who can pay real engagement fees. A working technical audit differentiates you from the copy-generator tools already flooding this space.</p><p class="field"><strong>First step</strong>Write the detection script against your own or a sample platform's upload flow today to prove the gap-finding logic works.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-4" class="idea">
+<div class="idea-head">
+<span class="num">04</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>Claude License-Check Pre-Scan</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A Hacker News thread reports Opus 5.5 aggressively checking licenses mid-build, sometimes stalling legitimate work on false positives. Source: <a href="https://news.ycombinator.com/item?id=51139671" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that pre-scans a client's codebase and third-party assets for the patterns that tend to trip Opus 5.5's license enforcement, flagging and pre-clearing anything borderline before a paid build session hits a wall.</p><p class="field"><strong>Why you</strong>Direct leverage for your own Claude Code practice today, and sellable afterward as a Gumroad skill to other solo builders hitting the same friction.</p><p class="field"><strong>First step</strong>Collect the license-check trigger patterns mentioned in the thread and write a simple grep-based pre-scan against your current active project.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-5" class="idea">
+<div class="idea-head">
+<span class="num">05</span>
+<span class="badge type-skill">Skill</span>
+
+<h3>AI Telemetry Honesty Auditor</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A GitHub issue shows OpenAI's Codex Desktop sending raw git diffs to analytics even with telemetry disabled in settings. Source: <a href="https://github.com/openai/codex/issues/71902" rel="noopener">GitHub issue</a></p><p class="field"><strong>The idea</strong>A Claude Code skill that actually monitors a client's installed AI dev tools' outbound network traffic and checks it against their stated telemetry settings, rather than trusting the toggle.</p><p class="field"><strong>Why you</strong>Slots straight into the AI-readiness and trust audits already in your sales motion, and gives you a concrete, screenshot-able finding to open a conversation with.</p><p class="field"><strong>First step</strong>Build the traffic-capture script against your own machine's AI tool installs today and see what actually leaves the box.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-6" class="idea">
+<div class="idea-head">
+<span class="num">06</span>
+<span class="badge type-business">Business</span>
+
+<h3>Craft Revival Trend-Jack Sprint</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Needlepoint, bedazzling, and air-dry clay are breaking out as a retro-craft wave heading into 2027. Source: <a href="https://www.artbeatbox.com/blog/2027-craft-trends" rel="noopener">Art Beat Box craft trends</a></p><p class="field"><strong>The idea</strong>A same-day content and listing-copy sprint for craft and hobby shops, built around the specific retro-craft items customers are now searching for.</p><p class="field"><strong>Why you</strong>Same proven format as your other trend-jack sprints, just pointed at a fresh, ungated niche before the bigger listicle sites crowd it.</p><p class="field"><strong>First step</strong>Pick one local craft shop and draft its needlepoint/bedazzling product-page copy today as the pitch sample.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-7" class="idea">
+<div class="idea-head">
+<span class="num">07</span>
+<span class="badge type-app">App</span>
+
+<h3>Candidate Experience Scorecard</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A Reddit-sourced roundup of unbuilt startup ideas flags candidate-experience tracking (response times, ghosting rates) as a repeated ask with nothing built for it yet. Source: <a href="https://dev.to/dev_tips/10-startup-ideas-reddit-obsessed-over-that-no-ones-built-yet-10a7" rel="noopener">dev.to roundup</a></p><p class="field"><strong>The idea</strong>A small scorecard app that a boutique recruiting agency logs into to see its own response-time and ghosting metrics against a benchmark, with a drafted process fix for the worst offenders.</p><p class="field"><strong>Why you</strong>Boutique recruiting is a boring SMB niche you can scope and ship in days, and the benchmark angle gives the client a reason to keep paying monthly instead of a one-off.</p><p class="field"><strong>First step</strong>Sketch the three metrics that matter most (first response time, time-to-reject, ghost rate) and mock the scorecard layout today.</p>
+<div class="meta-row">
+<span class="meter">Effort <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span><span class="meter">Money <span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-8" class="idea swing">
+<div class="idea-head">
+<span class="num">08</span>
+<span class="badge type-business">Business</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Mega-Model Split-Custody Access Exchange</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A new 2.66-trillion-parameter open-weight model, River-1-Base, shipped today: too large for almost anyone to host or fully trust alone. Source: <a href="https://river.ai/river-1-base" rel="noopener">River AI</a></p><p class="field"><strong>The idea</strong>An exchange that splits a mega-model's weights across multiple independent custodians so no single party ever holds the complete model, letting enterprises rent fractional, verifiable access without the security risk of one company controlling the whole thing.</p><p class="field"><strong>Why you</strong>Not a solo build, but worth tracking. Every time a new frontier-scale open model lands, the custody problem gets bigger, and the winner here sets terms for everyone building on top of these models later, you included.</p><p class="field"><strong>First step</strong>Whoever builds this starts by formalizing the weight-sharding and verification protocol, then signs the first custodian partners.</p><p class="field"><strong>Scale</strong>Needs a cryptography and security team plus an enterprise sales motion to build custody infrastructure no single company could credibly run alone.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-9" class="idea swing">
+<div class="idea-head">
+<span class="num">09</span>
+<span class="badge type-app">App</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Cross-Assistant Memory Portability Platform</h3>
+</div>
+<p class="field"><strong>Trigger</strong>Claude AI search interest is up roughly 90% even as the assistant category gets more crowded, and a Hacker News thread the same day complains you can never change your Anthropic account email. Source: <a href="https://best-ai.news/ai-news-today-january-2027" rel="noopener">Best AI News roundup</a> and <a href="https://news.ycombinator.com/item?id=51145835" rel="noopener">Hacker News</a></p><p class="field"><strong>The idea</strong>A platform that carries a user's context and memory across ChatGPT, Claude, and Gemini, so switching assistants doesn't mean starting over, breaking the account lock-in every vendor currently relies on.</p><p class="field"><strong>Why you</strong>Way outside a solo scope, but it's the category-defining fix for exactly the lock-in friction showing up in today's complaints, worth watching for where the wedge opportunity eventually opens.</p><p class="field"><strong>First step</strong>Whoever builds this starts by reverse-engineering one assistant's export format and proving a single round-trip memory transfer works.</p><p class="field"><strong>Scale</strong>Requires negotiated or reverse-engineered access into every major assistant's memory layer, a multi-year moat-building play against companies that want the opposite outcome.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article><article id="idea-2027-01-01-10" class="idea swing">
+<div class="idea-head">
+<span class="num">10</span>
+<span class="badge type-agent">Agent</span>
+<span class="badge swing-tag">🚀 Big Swing</span>
+<h3>Humanoid Motion-Intelligence Licensing Studio</h3>
+</div>
+<p class="field"><strong>Trigger</strong>A new Optimus Gen 3 demo shows the humanoid robot playing soccer, dynamic balance and reflexes well beyond the static factory-floor tasks humanoids were doing a year ago. Source: <a href="https://www.youtube.com/watch?v=QdqXwaX1sqg" rel="noopener">YouTube demo</a></p><p class="field"><strong>The idea</strong>A studio that captures and licenses dynamic, athletic motion data from robots like Optimus, selling it as training data to other robotics labs and game studios instead of renting out hardware.</p><p class="field"><strong>Why you</strong>Not buildable solo, but it reframes humanoid robotics as a data business rather than a hardware-rental business, a distinction worth having in your back pocket if a client ever asks about this space.</p><p class="field"><strong>First step</strong>Whoever builds this starts by licensing capture rights from one robotics lab and packaging the first motion dataset for a single customer vertical (games or sim-training).</p><p class="field"><strong>Scale</strong>Needs its own motion-capture/robotics lab and licensing deals with labs like Tesla before any revenue lands.</p>
+<div class="meta-row">
+
+<span class="verdict verdict-unmarked">Unrated</span>
+</div>
+</article>
+</div></body>
+</html>
